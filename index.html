@@ -5,67 +5,521 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DS検定マスター</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <meta name="theme-color" content="#0f766e">
 <style>
-:root{--bg:#fff;--fg:#111827;--muted:#6b7280;--card:#f9fafb;--border:#e5e7eb;--accent:#0f766e}
-html[data-theme="dark"]{--bg:#111827;--fg:#f9fafb;--muted:#9ca3af;--card:#1f2937;--border:#374151;--accent:#2dd4bf}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--fg);font-size:16px;line-height:1.6}
-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-h1{font-size:20px;margin:0}main{max-width:960px;margin:0 auto;padding:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
-button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--fg);border-radius:8px;padding:8px 12px}
-button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.small{color:var(--muted);font-size:14px}
+:root{--bg:#fff;--fg:#111827;--muted:#6b7280;--card:#f9fafb;--border:#e5e7eb;--accent:#0f766e;--accent-fg:#fff;--bad:#b91c1c;--good:#15803d;--warn:#b45309;--fs:16px;--pad:14px}
+html[data-theme="dark"]{--bg:#111827;--fg:#f9fafb;--muted:#9ca3af;--card:#1f2937;--border:#374151;--accent:#2dd4bf;--accent-fg:#042f2e;--bad:#f87171;--good:#4ade80;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--fg);font-size:var(--fs);line-height:1.6}
+html.compact{--pad:8px} html.compact .card{padding:8px} html.compact main{padding:8px}
+html.reduce-motion *{transition:none!important;animation:none!important}
+header{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:20px;margin:0}h2{font-size:19px;margin:8px 0}h3{font-size:17px;margin:8px 0}
+main{max-width:960px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:var(--pad);margin-bottom:12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--fg);border-radius:8px;padding:8px 12px;min-height:40px}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button.danger{border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+nav.tabs button[aria-current="page"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.small{color:var(--muted);font-size:.88em}
+.badge{display:inline-block;min-width:1.6em;text-align:center;background:var(--bad);color:#fff;border-radius:999px;padding:0 6px;font-size:.82em;margin-left:4px}
+.progress{height:10px;background:var(--border);border-radius:999px;overflow:hidden}.progress>div{height:100%;background:var(--accent)}
 table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--border);padding:6px;text-align:left;vertical-align:top}
-@media(max-width:480px){table,tr,td,th{display:block;width:100%}}
-footer{max-width:960px;margin:0 auto;padding:16px;color:var(--muted);font-size:14px}
+.choice{display:block;width:100%;text-align:left;margin:6px 0;white-space:normal;overflow-wrap:anywhere}
+.choice.correct{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--card))}
+.choice.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.term-mark{border-bottom:2px dotted var(--accent);font-weight:600}
+button.term-link{background:none;border:none;padding:0;min-height:0;color:inherit;font:inherit;border-bottom:2px solid var(--accent);border-radius:0;cursor:pointer}
+.diagram{border:1px dashed var(--accent);border-radius:10px;padding:10px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;background:color-mix(in srgb,var(--accent) 6%,var(--card))}
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{background:var(--bg);color:var(--fg);border-radius:12px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:16px}
+.flash{min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;font-size:1.15em;cursor:pointer;overflow-wrap:anywhere}
+.gridnums{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.gridnums button[aria-current="true"]{background:var(--accent);color:var(--accent-fg)}
+.flagged{box-shadow:inset 0 0 0 2px var(--warn)}
+#save-error{background:var(--bad);color:#fff;padding:10px 16px;display:none}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px;max-width:100%}
+label{display:block;margin:10px 0}
+footer{max-width:960px;margin:0 auto;padding:16px;color:var(--muted);font-size:.9em}
+@media(max-width:480px){main{padding:10px}table,tbody,tr,td,th{display:block;width:100%}tr{margin-bottom:10px;border:1px solid var(--border);border-radius:10px;padding:6px}td,th{border-bottom:none}}
 </style>
 </head>
 <body>
 <a href="#main">本文へスキップ</a>
-<header><h1>DS検定マスター</h1><span class="small">目標 95点以上（教育指標）</span></header>
+<div id="save-error" role="alert"></div>
+<header><h1>DS検定マスター</h1><span class="small">到達基準 95%（教育指標）</span></header>
 <main id="main">
-<nav aria-label="画面">
-<button data-view="home" class="primary">ホーム</button>
-<button data-view="scope">試験範囲</button>
-<button data-view="settings">設定</button>
-</nav>
-<section id="view-home">
-<div class="grid" id="modes"></div>
-<p class="small">模試は本番形式 100問・100分で実施します。合格基準は公式に非公開のため、合格確率や得点換算は表示しません。95%は学習上の到達基準です。</p>
-</section>
-<section id="view-scope" hidden>
-<h2>試験範囲</h2>
-<p class="small">出典：一般社団法人データサイエンティスト協会 公式ページ（確認日 2026-12-11）。スキルチェックリスト ver.6 の4カテゴリの見習いレベルと、数理・データサイエンス・AIモデルカリキュラム（リテラシーレベル）を総合した範囲です。</p>
-<div id="scope-list"></div>
-</section>
-<section id="view-settings" hidden>
-<h2>設定</h2>
-<label>テーマ
-<select id="theme"><option value="system">端末に合わせる</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
-<label>起動時のモード
-<select id="startMode"><option value="last">前回</option><option value="all">全部統合</option><option value="foundation">基盤</option><option value="datascience">データサイエンス</option><option value="engineering">データエンジニアリング</option><option value="value">価値創造</option><option value="curriculum">モデルカリキュラム</option></select></label>
-</section>
+<div class="chips" id="mode-chips" role="group" aria-label="モード"></div>
+<nav class="tabs" aria-label="画面" id="tabs"></nav>
+<section id="view"></section>
 </main>
-<footer>本アプリはデータサイエンティスト協会の公式教材ではありません。教材・問題は公式の試験範囲に基づくオリジナルです。</footer>
+<footer>
+<p>本アプリは一般社団法人データサイエンティスト協会の公式教材ではありません。教材と問題は公式の試験範囲に基づくオリジナルです。合格基準は公式に非公開のため、本アプリでは合格確率や得点換算は表示しません。模試は本番形式（100問・100分）を基本とし、出題配分は本アプリ独自のものです。</p>
+<p class="small">出典：一般社団法人データサイエンティスト協会 公式ページ（確認日 2026-12-11）</p>
+<p class="small"><a href="summary.pdf">要点まとめPDF</a>（アプリ同梱版）</p>
+</footer>
+<div id="modal-root"></div>
 <script src="data.js"></script>
 <script>
-const KEY="ds-master:state:v1", BACKUP="ds-master:state:backup:v1";
-let state={schemaVersion:1,settings:{theme:"system",startMode:"last"},lastMode:"all"};
-try{const raw=localStorage.getItem(KEY); if(raw){const p=JSON.parse(raw); if(p&&p.schemaVersion===1) state=p; else localStorage.setItem(BACKUP,raw);}}catch(e){try{const raw=localStorage.getItem(KEY); if(raw) localStorage.setItem(BACKUP,raw);}catch(_){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){alert("保存できませんでした。容量不足の可能性があります。");}}
-function applyTheme(){const t=state.settings.theme; const dark=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches); document.documentElement.dataset.theme=dark?"dark":"light";}
-const modesEl=document.getElementById("modes");
-const all=[...window.DS_SCOPE.modes,{id:"all",name:"全部統合",kind:"all",subcategories:[]}];
-for(const m of all){const d=document.createElement("div");d.className="card";const n=m.id==="all"?window.DS_SCOPE.modes.reduce((a,x)=>a+x.subcategories.length,0):m.subcategories.length;d.innerHTML=`<h3>${m.name}</h3><p class="small">範囲項目 ${n}</p>`;modesEl.appendChild(d);}
-const scopeEl=document.getElementById("scope-list");
-for(const m of window.DS_SCOPE.modes){const h=document.createElement("h3");h.textContent=m.name;scopeEl.appendChild(h);const t=document.createElement("table");for(const [sub,items] of m.subcategories){const tr=document.createElement("tr");tr.innerHTML=`<th>${sub}</th><td>${items.join("／")}</td>`;t.appendChild(tr);}scopeEl.appendChild(t);}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("main section").forEach(s=>s.hidden=true);document.getElementById("view-"+b.dataset.view).hidden=false;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("primary",x===b));}));
-const themeSel=document.getElementById("theme"); themeSel.value=state.settings.theme; themeSel.addEventListener("change",()=>{state.settings.theme=themeSel.value;applyTheme();save();});
-const startSel=document.getElementById("startMode"); startSel.value=state.settings.startMode; startSel.addEventListener("change",()=>{state.settings.startMode=startSel.value;save();});
-applyTheme();
+"use strict";
+/* ============ データ正規化（別レーンのフィールド名の揺れを吸収） ============ */
+const SCOPE = window.DS_SCOPE || {version:"",modes:[]};
+const MODES = [...(SCOPE.modes||[]), {id:"all",name:"全部統合",kind:"all",subcategories:[]}];
+const modeName = id => (MODES.find(m=>m.id===id)||{}).name || id;
+const inMode = (itemMode, cur) => cur==="all" || itemMode===cur;
+function normLesson(l,i){return {
+  id:String(l.id||("L"+i)), mode:l.mode||l.modeId||"foundation", title:l.title||l.name||"",
+  section:l.section||l.subcategory||l.category||"", scopeId:l.scopeId||l.scope||"",
+  prerequisites:l.prerequisites||l.prereq||l.pre||"", goals:l.goals||l.goal||l.objectives||"",
+  keyTerms:l.keyTerms||l.terms||l.keywords||[], misconceptions:l.misconceptions||l.misconception||"",
+  summary:l.summary||"", diagram:l.diagram||l.figure||"",
+  sections:Array.isArray(l.sections)?l.sections:(l.body||l.content?[{heading:"",text:l.body||l.content,diagram:l.diagram||""}]:[]),
+  sources:l.sources||[]};}
+function normQuestion(q,i){const ch=(q.choices||q.options||[]).map(c=>typeof c==="string"?c:(c.text||c.label||""));
+  const ans = q.answer!=null?q.answer:(q.correct!=null?q.correct:(q.correctIndex!=null?q.correctIndex:0));
+  return {id:String(q.id||("Q"+i)), mode:q.mode||q.modeId||"foundation", section:q.section||q.subcategory||q.category||"",
+  scopeId:q.scopeId||q.scope||"", stem:q.stem||q.question||q.text||"", choices:ch, answer:Number(ans),
+  explanation:q.explanation||q.explain||"", reasons:q.choiceReasons||q.reasons||q.perChoice||[], sources:q.sources||[]};}
+function normTerm(t,i){return {id:String(t.id||("T"+i)), mode:t.mode||t.modeId||"foundation",
+  section:t.section||t.subcategory||t.category||"", term:t.term||t.name||t.word||"", def:t.def||t.definition||t.meaning||""};}
+const LESSONS=(window.DS_LESSONS||[]).map(normLesson);
+const QUESTIONS=(window.DS_QUESTIONS||[]).map(normQuestion);
+const TERMS=(window.DS_TERMS||[]).map(normTerm);
+const QBY={}, LBY={}, TBY={}; QUESTIONS.forEach(q=>QBY[q.id]=q); LESSONS.forEach(l=>LBY[l.id]=l); TERMS.forEach(t=>TBY[t.id]=t);
+const CONTENT_VERSION = window.DS_CONTENT_VERSION || ("scope "+(SCOPE.version||"")+" / lessons "+LESSONS.length+" / questions "+QUESTIONS.length+" / terms "+TERMS.length);
+/* ============ 状態 ============ */
+const KEY="ds-master:state:v1", BACKUP_KEY="ds-master:state:backup:v1", IMPORT_BACKUP_KEY="ds-master:state:pre-import:v1";
+const DAY=86400000;
+function defaultState(){return {schemaVersion:1,
+  settings:{theme:"system",startMode:"last",fontSize:"medium",density:"standard",reduceMotion:false,dailyGoalMin:30},
+  lastMode:"all", lastLesson:{},
+  answers:{}, review:{}, cards:{},
+  bookmarks:[], lessonDone:{},
+  examSessions:{}, examHistory:[], lastResult:null,
+  studyLog:{}, cardPrefs:{direction:"term2def",filter:"all"},
+  practicePrefs:{count:10}};}
+let state=defaultState();
+function mergeState(p){const d=defaultState(); if(!p||typeof p!=="object") return d;
+  const s={...d,...p}; s.settings={...d.settings,...(p.settings||{})}; s.cardPrefs={...d.cardPrefs,...(p.cardPrefs||{})};
+  s.practicePrefs={...d.practicePrefs,...(p.practicePrefs||{})};
+  for(const k of ["answers","review","cards","lessonDone","examSessions","studyLog","lastLesson"]) if(!s[k]||typeof s[k]!=="object") s[k]={};
+  for(const k of ["bookmarks","examHistory"]) if(!Array.isArray(s[k])) s[k]=[];
+  s.schemaVersion=1; return s;}
+try{const raw=localStorage.getItem(KEY);
+  if(raw){try{const p=JSON.parse(raw); if(p&&p.schemaVersion===1&&typeof p==="object") state=mergeState(p); else {localStorage.setItem(BACKUP_KEY,raw);}}catch(e){try{localStorage.setItem(BACKUP_KEY,raw);}catch(_){}}}
+}catch(e){}
+let saveErrorShown=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state)); if(saveErrorShown){saveErrorShown=false;document.getElementById("save-error").style.display="none";}}
+  catch(e){saveErrorShown=true;const el=document.getElementById("save-error");el.textContent="学習記録を保存できませんでした。端末の容量不足の可能性がありますので、設定から記録をエクスポートして保管してください。";el.style.display="block";}}
+function applySettings(){const st=state.settings;
+  const dark=st.theme==="dark"||(st.theme==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme=dark?"dark":"light";
+  document.documentElement.style.setProperty("--fs", st.fontSize==="small"?"15px":st.fontSize==="large"?"18px":"16px");
+  document.documentElement.classList.toggle("compact",st.density==="compact");
+  document.documentElement.classList.toggle("reduce-motion",!!st.reduceMotion);}
+/* ============ ユーティリティ ============ */
+const $=sel=>document.querySelector(sel);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function fmtPct(n,d){return d?Math.round(n/d*100)+"%":"—";}
+function fmtMin(sec){return Math.floor(sec/60)+"分";}
+function dueCount(map){const now=Date.now();return Object.values(map).filter(v=>v&&v.due&&v.due<=now).length;}
+function sourcesHtml(sources){if(!sources||!sources.length) return "";const items=sources.map(s=>typeof s==="string"?esc(s):esc([s.publisher||s.name||"",s.title||"",s.confirmed||s.date||""].filter(Boolean).join(" "))).join("／");return `<p class="small">出典：${items}</p>`;}
+/* 用語リンク化：clickable=true のときだけボタン化し、それ以外は視覚マークのみ */
+function linkTerms(text, clickable){const out=esc(text); const names=TERMS.map(t=>t.term).filter(Boolean).sort((a,b)=>b.length-a.length);
+  if(!names.length) return out;
+  const pattern=names.map(n=>esc(n).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|");
+  return out.replace(new RegExp(pattern,"g"), m=> clickable?`<button type="button" class="term-link" data-term="${m}">${m}</button>`:`<span class="term-mark">${m}</span>`);}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button.term-link"); if(b) openTermByName(b.dataset.term);});
+function openTermByName(name){const t=TERMS.find(x=>x.term===name); if(t) openTerm(t.id);}
+function openTerm(id){const t=TBY[id]; if(!t) return; const bm=isBm("c:"+id);
+  showModal(`<h3>${esc(t.term)}</h3><p class="small">${esc(modeName(t.mode))}／${esc(t.section)}</p><p>${esc(t.def)}</p>
+  <p><button data-act="bm" data-k="c:${id}">${bm?"保存を取り消す":"保存する"}</button> <button data-act="close" class="primary">閉じる</button></p>`);}
+function showModal(html){$("#modal-root").innerHTML=`<div class="modal-back"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
+  $("#modal-root").querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.act;
+    if(a==="close") closeModal(); if(a==="bm"){toggleBm(b.dataset.k); closeModal(); render();}}));}
+function closeModal(){$("#modal-root").innerHTML="";}
+document.addEventListener("click",e=>{if(e.target.classList&&e.target.classList.contains("modal-back")) closeModal();});
+/* ブックマーク（q:/l:/c: 名前空間で統一管理） */
+const isBm=k=>state.bookmarks.includes(k);
+function toggleBm(k){state.bookmarks=isBm(k)?state.bookmarks.filter(x=>x!==k):[...state.bookmarks,k]; save();}
+/* 解答記録：初見と再挑戦を分離して保持 */
+function recordAnswer(qid, correct, seconds){const a=state.answers[qid]||{attempts:0,retryAttempts:0,retryCorrect:0,totalSeconds:0};
+  if(a.attempts===0){a.firstCorrect=!!correct;} else {a.retryAttempts++; if(correct) a.retryCorrect++;}
+  a.attempts++; a.correct=!!correct; a.totalSeconds+=Math.max(0,Math.round(seconds||0)); a.lastAt=Date.now();
+  state.answers[qid]=a;
+  if(!correct) addMistake(qid); else if(state.review[qid]&&state.review[qid].fromMistake){/* 復習側で処理 */}
+  save();}
+function addMistake(qid){const r=state.review[qid]||{ease:2.5,interval:0,reps:0,lapses:0,fromMistake:true};
+  r.due=Date.now()+DAY; r.lapses=(r.lapses||0)+1; r.fromMistake=true; state.review[qid]=r;}
+/* SM-2系：復習セッションでの正誤で次回期限を決める */
+function srsReview(qid, correct){const r=state.review[qid]||{ease:2.5,interval:0,reps:0,lapses:0,fromMistake:true};
+  if(correct){r.reps=(r.reps||0)+1; r.interval=r.reps===1?1:r.reps===2?6:Math.max(1,Math.round((r.interval||6)*(r.ease||2.5))); r.due=Date.now()+r.interval*DAY; if(r.reps>=2&&!state.answers[qid]) delete state.review[qid];}
+  else {r.reps=0; r.interval=1; r.ease=Math.max(1.3,(r.ease||2.5)-0.2); r.lapses=(r.lapses||0)+1; r.due=Date.now()+DAY;}
+  if(correct&&r.reps>=3&&state.answers[qid]&&state.answers[qid].correct){delete state.review[qid];} else state.review[qid]=r; save();}
+function cardSrs(tid, level){const c=state.cards[tid]||{ease:2.5,interval:0,reps:0};
+  c.level=level;
+  if(level===2){c.reps=(c.reps||0)+1; c.interval=c.reps===1?1:c.reps===2?6:Math.max(1,Math.round((c.interval||6)*(c.ease||2.5)));}
+  else if(level===1){c.interval=1; c.ease=Math.max(1.3,(c.ease||2.5)-0.15);}
+  else {c.reps=0; c.interval=1; c.ease=Math.max(1.3,(c.ease||2.5)-0.3);}
+  c.due=Date.now()+c.interval*DAY; state.cards[tid]=c; save();}
+function logStudy(seconds){const k=todayKey(); const s=state.studyLog[k]||{seconds:0,answered:0}; s.seconds+=seconds; state.studyLog[k]=s;}
+setInterval(()=>{if(!document.hidden){logStudy(30); save();}},30000);
+</script>
+<script>
+"use strict";
+/* ============ 画面遷移 ============ */
+let curMode = state.settings.startMode && state.settings.startMode!=="last" ? state.settings.startMode : (state.lastMode||"all");
+if(!MODES.some(m=>m.id===curMode)) curMode="all";
+let curView="home", curLessonId=null, examResult=null;
+const TABS=[["home","ホーム"],["lessons","レッスン"],["practice","演習"],["exam","模試"],["review","復習"],["saved","保存"],["analysis","分析"],["glossary","用語集"],["cards","単語帳"],["scope","試験範囲"],["settings","設定"]];
+function renderModeChips(){$("#mode-chips").innerHTML=MODES.map(m=>`<button class="chip" data-mode="${m.id}" aria-pressed="${m.id===curMode}">${esc(m.name)}${m.id==="all"&&dueCount(state.review)?`<span class="badge">${dueCount(state.review)}</span>`:""}</button>`).join("");
+  $("#mode-chips").querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{curMode=b.dataset.mode; state.lastMode=curMode; save(); practice=null; render();}));}
+function renderTabs(){$("#tabs").innerHTML=TABS.map(([v,n])=>`<button data-view="${v}" aria-current="${v===curView?"page":"false"}">${n}${v==="review"&&dueCount(state.review)?`<span class="badge">${dueCount(state.review)}</span>`:""}${v==="saved"&&state.bookmarks.length?`<span class="badge">${state.bookmarks.length}</span>`:""}</button>`).join("");
+  $("#tabs").querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{go(b.dataset.view);}));}
+function go(v){curView=v; if(v!=="lesson") curLessonId=null; render(); window.scrollTo(0,0);}
+function render(){renderModeChips(); renderTabs(); const el=$("#view");
+  ({home:renderHome,lessons:renderLessons,lesson:renderLessonDetail,practice:renderPractice,exam:renderExam,review:renderReview,saved:renderSaved,analysis:renderAnalysis,glossary:renderGlossary,cards:renderCards,scope:renderScope,settings:renderSettings}[curView]||renderHome)(el);}
+function modeQuestions(mode){return QUESTIONS.filter(q=>inMode(q.mode,mode));}
+function modeLessons(mode){return LESSONS.filter(l=>inMode(l.mode,mode));}
+function modeTerms(mode){return TERMS.filter(t=>inMode(t.mode,mode));}
+function statsFor(qs){let att=0,first=0,firstOk=0,retry=0,retryOk=0,sec=0;
+  for(const q of qs){const a=state.answers[q.id]; if(a&&a.attempts){att++; first++; if(a.firstCorrect) firstOk++; retry+=a.retryAttempts||0; retryOk+=a.retryCorrect||0; sec+=a.totalSeconds||0;}}
+  return {total:qs.length,att,firstOk,first,retry,retryOk,sec,overall:first+retry? (firstOk+retryOk)/(first+retry):null};}
+/* ============ ホーム ============ */
+function nextAction(){const s=state.examSessions[curMode];
+  if(s&&!s.submitted) return {label:"模試を再開する", view:"exam", why:"中断中の模試があります。"};
+  const rd=dueCount(state.review); if(rd) return {label:"復習する（"+rd+"問）", view:"review", why:"期限が来た復習があります。"};
+  const cd=Object.entries(state.cards).filter(([,c])=>c.due&&c.due<=Date.now()).length;
+  if(cd) return {label:"単語帳を復習する", view:"cards", why:"期限が来たカードがあります。"};
+  const cont=state.lastLesson[curMode]&&LBY[state.lastLesson[curMode]];
+  if(cont&&!state.lessonDone[cont.id]) return {label:"レッスンを続ける", view:"lesson", id:cont.id, why:"前回の続きがあります。"};
+  const ls=modeLessons(curMode).find(l=>!state.lessonDone[l.id]);
+  if(ls) return {label:"レッスンを読む", view:"lesson", id:ls.id, why:"未読のレッスンがあります。"};
+  if(modeQuestions(curMode).length) return {label:"模試を受ける", view:"exam", why:"レッスンは読み終えています。"};
+  return {label:"試験範囲を見る", view:"scope", why:""};}
+function renderHome(el){const qs=modeQuestions(curMode), ls=modeLessons(curMode), st=statsFor(qs);
+  const done=ls.filter(l=>state.lessonDone[l.id]).length;
+  const tk=todayKey(), today=state.studyLog[tk]||{seconds:0};
+  const goal=state.settings.dailyGoalMin*60, pctGoal=Math.min(100,Math.round(today.seconds/goal*100));
+  const na=nextAction();
+  el.innerHTML=`<h2>${esc(modeName(curMode))}</h2>
+  <div class="card"><strong>次の一手</strong><p>${esc(na.why)}</p><button class="primary" id="na-btn">${esc(na.label)}</button></div>
+  <div class="grid">
+   <div class="card"><h3>今日の進捗</h3><p>${fmtMin(today.seconds)} ／ 目標 ${state.settings.dailyGoalMin}分</p><div class="progress" role="progressbar" aria-valuenow="${pctGoal}" aria-valuemin="0" aria-valuemax="100"><div style="width:${pctGoal}%"></div></div></div>
+   <div class="card"><h3>演習</h3><p>回答済み ${st.att} ／ ${st.total}問</p><p>初見正答率 ${fmtPct(st.firstOk,st.first)}</p></div>
+   <div class="card"><h3>レッスン</h3><p>読了 ${done} ／ ${ls.length}</p></div>
+   <div class="card"><h3>復習・保存</h3><p>復習期限 ${dueCount(state.review)}問</p><p>保存 ${state.bookmarks.length}件</p></div>
+  </div>
+  <div class="card"><h3>モード別</h3><table><tr><th>モード</th><th>問題</th><th>初見正答率</th><th>レッスン読了</th></tr>
+  ${MODES.map(m=>{const mq=modeQuestions(m.id), ms=statsFor(mq), ml=modeLessons(m.id);return `<tr><td>${esc(m.name)}</td><td>${mq.length}</td><td>${fmtPct(ms.firstOk,ms.first)}</td><td>${ml.filter(l=>state.lessonDone[l.id]).length}/${ml.length}</td></tr>`;}).join("")}</table></div>`;
+  $("#na-btn").addEventListener("click",()=>{if(na.id){curLessonId=na.id; curView="lesson"; render();} else go(na.view);});}
+/* ============ レッスン ============ */
+let lessonQuery="", lessonSort="recommended", lessonBmOnly=false;
+function renderLessons(el){let ls=modeLessons(curMode);
+  if(lessonQuery) ls=ls.filter(l=>(l.title+l.section+l.summary).includes(lessonQuery));
+  if(lessonBmOnly) ls=ls.filter(l=>isBm("l:"+l.id));
+  if(lessonSort==="scope") ls=[...ls].sort((a,b)=>String(a.scopeId).localeCompare(String(b.scopeId)));
+  if(lessonSort==="weak"){const weak={}; modeQuestions(curMode).forEach(q=>{const a=state.answers[q.id]; if(a&&a.attempts&&!a.correct) weak[q.section]=1;}); ls=[...ls].sort((a,b)=>(weak[b.section]?1:0)-(weak[a.section]?1:0));}
+  el.innerHTML=`<h2>レッスン</h2>
+  <label>検索 <input id="lq" type="search" value="${esc(lessonQuery)}"></label>
+  <div class="chips"><button class="chip" data-s="recommended" aria-pressed="${lessonSort==="recommended"}">推奨順</button><button class="chip" data-s="scope" aria-pressed="${lessonSort==="scope"}">範囲順</button><button class="chip" data-s="weak" aria-pressed="${lessonSort==="weak"}">弱点順</button><button class="chip" id="lbm" aria-pressed="${lessonBmOnly}">保存のみ</button></div>
+  ${ls.length?ls.map(l=>`<div class="card"><h3>${esc(l.title)}</h3><p class="small">${esc(modeName(l.mode))}／${esc(l.section)}${l.scopeId?"／"+esc(l.scopeId):""}</p><p>${esc(l.summary||"")}</p>
+   <button class="primary" data-open="${l.id}">読む</button> <button data-bm="l:${l.id}">${isBm("l:"+l.id)?"保存済み":"保存"}</button> ${state.lessonDone[l.id]?"<span>読了</span>":""}</div>`).join(""):`<div class="card"><p>該当するレッスンはまだありません。</p></div>`}`;
+  $("#lq").addEventListener("input",e=>{lessonQuery=e.target.value; renderLessons(el); const n=$("#lq"); n.focus(); n.setSelectionRange(n.value.length,n.value.length);});
+  el.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{lessonSort=b.dataset.s; renderLessons(el);}));
+  $("#lbm").addEventListener("click",()=>{lessonBmOnly=!lessonBmOnly; renderLessons(el);});
+  el.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{curLessonId=b.dataset.open; curView="lesson"; render();}));
+  el.querySelectorAll("[data-bm]").forEach(b=>b.addEventListener("click",()=>{toggleBm(b.dataset.bm); renderLessons(el);}));}
+function renderLessonDetail(el){const l=LBY[curLessonId]; if(!l){go("lessons"); return;}
+  state.lastLesson[l.mode]=l.id; state.lastLesson[curMode]=l.id; save();
+  const terms=Array.isArray(l.keyTerms)?l.keyTerms.join("、"):l.keyTerms;
+  el.innerHTML=`<button id="back">← レッスン一覧</button> <button data-bm="l:${l.id}">${isBm("l:"+l.id)?"保存済み":"保存"}</button>
+  <h2>${esc(l.title)}</h2><p class="small">${esc(modeName(l.mode))}／${esc(l.section)}${l.scopeId?"／"+esc(l.scopeId):""}</p>
+  <div class="card"><h3>学習メタ</h3>
+  ${l.prerequisites?`<p><strong>前提知識</strong>：${esc(l.prerequisites)}</p>`:""}
+  ${l.goals?`<p><strong>到達目標</strong>：${esc(l.goals)}</p>`:""}
+  ${terms?`<p><strong>重要用語</strong>：${linkTerms(String(terms),true)}</p>`:""}
+  ${l.misconceptions?`<p><strong>よくある誤解</strong>：${esc(l.misconceptions)}</p>`:""}</div>
+  ${l.sections.map(s=>`<div class="card">${s.heading?`<h3>${esc(s.heading)}</h3>`:""}<p>${linkTerms(s.text||"",true)}</p>${s.diagram?`<div class="diagram" role="img" aria-label="図解">${esc(s.diagram)}</div>`:""}</div>`).join("")}
+  ${l.diagram&&!l.sections.some(s=>s.diagram)?`<div class="diagram" role="img" aria-label="図解">${esc(l.diagram)}</div>`:""}
+  ${sourcesHtml(l.sources)}
+  <p><button class="primary" id="done">${state.lessonDone[l.id]?"読了を取り消す":"読了にする"}</button></p>`;
+  $("#back").addEventListener("click",()=>go("lessons"));
+  el.querySelector("[data-bm]").addEventListener("click",e=>{toggleBm(e.target.dataset.bm); renderLessonDetail(el);});
+  $("#done").addEventListener("click",()=>{if(state.lessonDone[l.id]) delete state.lessonDone[l.id]; else state.lessonDone[l.id]=true; save(); renderLessonDetail(el);});}
+/* ============ 試験範囲 ============ */
+function renderScope(el){el.innerHTML=`<h2>試験範囲</h2><p class="small">出典：${esc(SCOPE.source||"一般社団法人データサイエンティスト協会")}（確認日 ${esc(SCOPE.confirmed||"2026-12-11")}）</p>`+
+  (SCOPE.modes||[]).map(m=>`<div class="card"><h3>${esc(m.name)}</h3><table>${(m.subcategories||[]).map(([sub,items])=>`<tr><th>${esc(sub)}</th><td>${esc((items||[]).join("／"))}</td></tr>`).join("")}</table>
+  <p><button data-mlessons="${m.id}">このモードのレッスン</button> <button data-mq="${m.id}">このモードの演習</button></p></div>`).join("");
+  el.querySelectorAll("[data-mlessons]").forEach(b=>b.addEventListener("click",()=>{curMode=b.dataset.mlessons; state.lastMode=curMode; save(); go("lessons");}));
+  el.querySelectorAll("[data-mq]").forEach(b=>b.addEventListener("click",()=>{curMode=b.dataset.mq; state.lastMode=curMode; save(); go("practice");}));}
+</script>
+<script>
+"use strict";
+/* ============ 演習・復習 共通セッション ============ */
+let practice=null; // {ids, idx, order:{qid:[choiceIdx...]}, answered:{qid:{sel,correct,seconds}}, source, startedAt}
+let pracFilter={section:"all",status:"all",query:""};
+function startPractice(ids, source){practice={ids:[...ids], idx:0, order:{}, answered:{}, source:source||"practice", qStart:Date.now()};
+  for(const id of practice.ids){const q=QBY[id]; practice.order[id]=shuffle(q.choices.map((_,i)=>i));}
+  render();}
+function currentQ(){return practice?QBY[practice.ids[practice.idx]]:null;}
+function renderPractice(el){el=el||$("#view");
+  if(!practice){const qs=modeQuestions(curMode);
+    const sections=[...new Set(qs.map(q=>q.section).filter(Boolean))];
+    let pool=qs.filter(q=>{const a=state.answers[q.id];
+      if(pracFilter.section!=="all"&&q.section!==pracFilter.section) return false;
+      if(pracFilter.status==="unanswered"&&a&&a.attempts) return false;
+      if(pracFilter.status==="answered"&&!(a&&a.attempts)) return false;
+      if(pracFilter.status==="weak"&&!(a&&a.attempts&&!a.correct)) return false;
+      if(pracFilter.query&&!(q.stem+q.section+q.explanation).includes(pracFilter.query)) return false;
+      return true;});
+    el.innerHTML=`<h2>演習</h2>
+    <div class="card"><label>分野 <select id="pf-sec"><option value="all">すべて</option>${sections.map(s=>`<option ${s===pracFilter.section?"selected":""}>${esc(s)}</option>`).join("")}</select></label>
+    <label>状態 <select id="pf-status"><option value="all">すべて</option><option value="unanswered" ${pracFilter.status==="unanswered"?"selected":""}>未回答</option><option value="answered" ${pracFilter.status==="answered"?"selected":""}>回答済み</option><option value="weak" ${pracFilter.status==="weak"?"selected":""}>弱い問題のみ</option></select></label>
+    <label>全文検索 <input id="pf-q" type="search" value="${esc(pracFilter.query)}"></label>
+    <label>出題数 <select id="pf-count">${[5,10,20,50,0].map(n=>`<option value="${n}" ${state.practicePrefs.count===n?"selected":""}>${n===0?"すべて":n+"問"}</option>`).join("")}</select></label>
+    <p>対象 ${pool.length}問</p>
+    <button class="primary" id="pf-start" ${pool.length?"":"disabled"}>演習を始める</button></div>`;
+    $("#pf-sec").addEventListener("change",e=>{pracFilter.section=e.target.value; renderPractice(el);});
+    $("#pf-status").addEventListener("change",e=>{pracFilter.status=e.target.value; renderPractice(el);});
+    $("#pf-q").addEventListener("input",e=>{pracFilter.query=e.target.value; renderPractice(el); const n=$("#pf-q"); n.focus(); n.setSelectionRange(n.value.length,n.value.length);});
+    $("#pf-count").addEventListener("change",e=>{state.practicePrefs.count=Number(e.target.value); save();});
+    $("#pf-start").addEventListener("click",()=>{let ids=shuffle(pool.map(q=>q.id)); const c=state.practicePrefs.count; if(c>0) ids=ids.slice(0,c); startPractice(ids,"practice");});
+    return;}
+  const q=currentQ(); if(!q){practice=null; renderPractice(el); return;}
+  const ans=practice.answered[q.id]; const order=practice.order[q.id];
+  el.innerHTML=`<h2>${practice.source==="review"?"復習":"演習"} ${practice.idx+1} ／ ${practice.ids.length}</h2>
+  <div class="card"><p class="small">${esc(modeName(q.mode))}／${esc(q.section)}${q.scopeId?"／"+esc(q.scopeId):""}</p>
+  <p>${ans?linkTerms(q.stem,true):linkTerms(q.stem,false)}</p>
+  ${order.map((ci,pos)=>{const a=ans?` class="choice ${ci===q.answer?"correct":pos===ans.selPos?"wrong":""}"`:` class="choice"`;return `<button${a} data-choice="${pos}" ${ans?"disabled":""}>${pos+1}. ${esc(q.choices[ci])}</button>`;}).join("")}
+  ${ans?`<p><strong>${ans.correct?"正解":"不正解"}</strong>（${ans.seconds}秒）</p>
+   ${order.map((ci,pos)=>q.reasons&&q.reasons[ci]?`<p class="small">${pos+1}. ${esc(q.reasons[ci])}</p>`:"").join("")}
+   <p>${linkTerms(q.explanation,true)}</p>${sourcesHtml(q.sources)}`:""}
+  <p><button data-bm="q:${q.id}">${isBm("q:"+q.id)?"保存済み":"保存"}</button>
+  ${practice.idx>0?`<button id="pv">前へ</button>`:""}
+  ${ans?(practice.idx<practice.ids.length-1?`<button class="primary" id="nx">次へ</button>`:`<button class="primary" id="fin">結果を見る</button>`):""}</p></div>`;
+  el.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{const pos=Number(b.dataset.choice); const ci=order[pos];
+    const seconds=Math.max(1,Math.round((Date.now()-practice.qStart)/1000)); const correct=ci===q.answer;
+    practice.answered[q.id]={selPos:pos,correct,seconds};
+    recordAnswer(q.id,correct,seconds); logStudy(seconds);
+    if(practice.source==="review") srsReview(q.id,correct);
+    const tk=todayKey(); if(state.studyLog[tk]) state.studyLog[tk].answered=(state.studyLog[tk].answered||0)+1;
+    save(); renderPractice(el);}));
+  el.querySelector("[data-bm]").addEventListener("click",e=>{toggleBm(e.target.dataset.bm); renderPractice(el);});
+  const pv=$("#pv"); if(pv) pv.addEventListener("click",()=>{practice.idx--; practice.qStart=Date.now(); renderPractice(el);});
+  const nx=$("#nx"); if(nx) nx.addEventListener("click",()=>{practice.idx++; practice.qStart=Date.now(); renderPractice(el);});
+  const fin=$("#fin"); if(fin) fin.addEventListener("click",()=>{const list=Object.values(practice.answered); const ok=list.filter(a=>a.correct).length;
+    el.innerHTML=`<div class="card"><h2>結果</h2><p>${ok} ／ ${list.length}問 正解（${fmtPct(ok,list.length)}）</p><p class="small">到達基準は95%です。間違えた問題は復習リストに加わりました。</p><button class="primary" id="again">演習の設定に戻る</button> <button id="toreview">復習する</button></div>`;
+    practice=null; $("#again").addEventListener("click",()=>go("practice")); $("#toreview").addEventListener("click",()=>go("review"));});}
+/* ============ 復習 ============ */
+function renderReview(el){const now=Date.now();
+  const items=Object.entries(state.review).map(([qid,r])=>({q:QBY[qid],r})).filter(x=>x.q);
+  const due=items.filter(x=>x.r.due<=now), later=items.filter(x=>x.r.due>now);
+  el.innerHTML=`<h2>復習</h2>
+  <div class="card"><p>期限が来た問題 ${due.length}問／復習リスト ${items.length}問</p>
+  <button class="primary" id="rv-start" ${due.length?"":"disabled"}>期限分を復習する</button></div>
+  ${items.length?`<table><tr><th>問題</th><th>分野</th><th>次回</th></tr>${items.sort((a,b)=>a.r.due-b.r.due).map(x=>`<tr><td>${esc(x.q.stem.slice(0,60))}</td><td>${esc(x.q.section)}</td><td>${new Date(x.r.due).toLocaleDateString("ja-JP")}</td></tr>`).join("")}</table>`:"<p>復習リストは空です。</p>"}`;
+  const b=$("#rv-start"); if(b) b.addEventListener("click",()=>{curView="practice"; startPractice(due.map(x=>x.q.id),"review");});}
+</script>
+<script>
+"use strict";
+/* ============ 模試 ============ */
+let examTimer=null;
+function examSession(){return state.examSessions[curMode]||null;}
+function startExam(cfg){const pool=modeQuestions(cfg.mode);
+  let ids=shuffle(pool.map(q=>q.id)); const count=Math.min(cfg.count,ids.length); ids=ids.slice(0,count);
+  if(!ids.length) return;
+  const order={}; ids.forEach(id=>{order[id]=shuffle(QBY[id].choices.map((_,i)=>i));});
+  state.examSessions[cfg.mode]={type:cfg.type, mode:cfg.mode, section:cfg.section||"", ids, order, answers:{}, flags:{}, idx:0,
+    startedAt:Date.now(), endsAt:Date.now()+cfg.minutes*60000, minutes:cfg.minutes, submitted:false};
+  save(); render();}
+function submitExam(auto){const s=examSession(); if(!s||s.submitted) return;
+  if(examTimer){clearInterval(examTimer); examTimer=null;}
+  s.submitted=true; let ok=0; const per={};
+  for(const id of s.ids){const q=QBY[id]; const sel=s.answers[id]; const correct=sel!=null&&s.order[id][sel]===q.answer;
+    if(correct) ok++; per[q.mode]=per[q.mode]||{ok:0,n:0}; per[q.mode].n++; if(correct) per[q.mode].ok++;
+    recordAnswer(id,correct, s.seconds&&s.seconds[id]?s.seconds[id]:0);}
+  const result={at:Date.now(), mode:s.mode, type:s.type, total:s.ids.length, ok, pct:s.ids.length?ok/s.ids.length:0, per, ids:[...s.ids], answers:{...s.answers}, order:s.order, minutes:s.minutes, auto:!!auto};
+  state.examHistory.unshift(result); state.lastResult=result; delete state.examSessions[curMode]; save();
+  examResult=result; render();}
+function renderExam(el){const s=examSession();
+  if(examResult&&!s){renderExamResult(el,examResult); return;}
+  if(!s){const qs=modeQuestions(curMode); const sections=[...new Set(qs.map(q=>q.section).filter(Boolean))];
+    el.innerHTML=`<h2>模試</h2>
+    <div class="card"><h3>本番形式</h3><p>100問・100分です。現在の問題プールは ${qs.length}問です。</p>
+    <button class="primary" id="ex-full" ${qs.length?"":"disabled"}>本番形式で始める</button></div>
+    <div class="card"><h3>短縮・分野別・カスタム</h3>
+    <label>種類 <select id="ex-type"><option value="short">短縮（20問・20分）</option><option value="field">分野別</option><option value="custom">カスタム</option></select></label>
+    <label>分野 <select id="ex-sec"><option value="">すべて</option>${sections.map(x=>`<option>${esc(x)}</option>`).join("")}</select></label>
+    <label>カスタム問題数 <input id="ex-n" type="number" min="1" max="100" value="30"></label>
+    <label>カスタム時間（分） <input id="ex-m" type="number" min="1" max="180" value="30"></label>
+    <button class="primary" id="ex-start" ${qs.length?"":"disabled"}>始める</button></div>
+    ${renderExamHistory()}`;
+    $("#ex-full").addEventListener("click",()=>startExam({type:"full",mode:curMode,count:100,minutes:100}));
+    $("#ex-start").addEventListener("click",()=>{const t=$("#ex-type").value, sec=$("#ex-sec").value;
+      let pool=qs; if(t==="field"&&sec) pool=qs.filter(q=>q.section===sec);
+      const tmp={examSessions:state.examSessions}; // プール差し替えのため一時的に modeQuestions を使わず直接開始する
+      const ids=shuffle(pool.map(q=>q.id)).slice(0, t==="short"?20:t==="field"?Math.min(50,pool.length):Math.max(1,Number($("#ex-n").value)||30));
+      if(!ids.length) return; const minutes=t==="short"?20:t==="field"?ids.length:Math.max(1,Number($("#ex-m").value)||30);
+      const order={}; ids.forEach(id=>{order[id]=shuffle(QBY[id].choices.map((_,i)=>i));});
+      state.examSessions[curMode]={type:t,mode:curMode,section:sec,ids,order,answers:{},flags:{},idx:0,startedAt:Date.now(),endsAt:Date.now()+minutes*60000,minutes,submitted:false,seconds:{}};
+      save(); render();});
+    el.querySelectorAll("[data-hist]").forEach(b=>b.addEventListener("click",()=>{examResult=state.examHistory[Number(b.dataset.hist)]; renderExam(el);}));
+    return;}
+  /* 実施中 */
+  const q=QBY[s.ids[s.idx]]; const remain=Math.max(0,Math.round((s.endsAt-Date.now())/1000));
+  el.innerHTML=`<h2>模試 ${s.idx+1} ／ ${s.ids.length}　残り <span id="ex-time">${Math.floor(remain/60)}:${String(remain%60).padStart(2,"0")}</span></h2>
+  <div class="card"><p class="small">${esc(modeName(q.mode))}／${esc(q.section)}</p>
+  <p>${linkTerms(q.stem,false)}</p>
+  ${s.order[q.id].map((ci,pos)=>`<button class="choice" data-c="${pos}" ${s.answers[q.id]===pos?'aria-pressed="true" style="border-color:var(--accent)"':""}>${pos+1}. ${esc(q.choices[ci])}</button>`).join("")}
+  <p><button id="ex-flag" aria-pressed="${!!s.flags[q.id]}">${s.flags[q.id]?"見直しフラグあり":"見直しフラグを付ける"}</button>
+  ${s.idx>0?`<button id="ex-prev">前へ</button>`:""} ${s.idx<s.ids.length-1?`<button id="ex-next">次へ</button>`:""}
+  <button class="danger" id="ex-submit">提出する</button> <button id="ex-pause">中断する</button></p></div>
+  <div class="card"><h3>問題一覧</h3><div class="gridnums">${s.ids.map((id,i)=>`<button data-jump="${i}" class="${s.flags[id]?"flagged":""}" aria-current="${i===s.idx}">${i+1}${s.answers[id]!=null?"✓":""}</button>`).join("")}</div></div>`;
+  if(examTimer) clearInterval(examTimer);
+  examTimer=setInterval(()=>{const r=Math.max(0,Math.round((s.endsAt-Date.now())/1000)); const t=$("#ex-time"); if(t) t.textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");
+    if(r<=300&&t) t.style.color="var(--bad)"; if(r<=0){clearInterval(examTimer); submitExam(true);}},500);
+  s.seconds=s.seconds||{}; const qStart=Date.now();
+  const markTime=()=>{s.seconds[q.id]=(s.seconds[q.id]||0)+Math.max(1,Math.round((Date.now()-qStart)/1000));};
+  el.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{markTime(); s.answers[q.id]=Number(b.dataset.c); save(); renderExam(el);}));
+  $("#ex-flag").addEventListener("click",()=>{s.flags[q.id]=!s.flags[q.id]; save(); renderExam(el);});
+  el.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{markTime(); s.idx=Number(b.dataset.jump); save(); renderExam(el);}));
+  const pv=$("#ex-prev"); if(pv) pv.addEventListener("click",()=>{markTime(); s.idx--; save(); renderExam(el);});
+  const nx=$("#ex-next"); if(nx) nx.addEventListener("click",()=>{markTime(); s.idx++; save(); renderExam(el);});
+  $("#ex-pause").addEventListener("click",()=>{markTime(); if(examTimer) clearInterval(examTimer); save(); go("home");});
+  $("#ex-submit").addEventListener("click",()=>{markTime(); if(confirm("模試を提出しますか？")) submitExam(false);});}
+function renderExamHistory(){if(!state.examHistory.length) return "";
+  return `<div class="card"><h3>模試履歴</h3><table><tr><th>日時</th><th>種類</th><th>結果</th><th></th></tr>${state.examHistory.slice(0,10).map((h,i)=>`<tr><td>${new Date(h.at).toLocaleString("ja-JP")}</td><td>${esc(h.type)}</td><td>${h.ok}/${h.total}（${fmtPct(h.ok,h.total)}）</td><td><button data-hist="${i}">レビュー</button></td></tr>`).join("")}</table></div>`;}
+function renderExamResult(el,r){const pct=Math.round(r.pct*100);
+  el.innerHTML=`<h2>模試結果</h2><div class="card"><p><strong>${r.ok} ／ ${r.total}問（${pct}%）</strong></p>
+  <p>${pct>=95?"到達基準の95%に達しています。この調子を維持してください。":pct>=76?"目安の水準は超えています。到達基準の95%に向けて、分野別の弱点を復習してください。":"分野別に弱点が見えています。レッスンと復習から立て直してください。"}</p>
+  <table><tr><th>分野</th><th>正答率</th></tr>${Object.entries(r.per).map(([m,v])=>`<tr><td>${esc(modeName(m))}</td><td>${v.ok}/${v.n}（${fmtPct(v.ok,v.n)}）</td></tr>`).join("")}</table>
+  <button class="primary" id="er-new">模試の設定に戻る</button></div>
+  <div class="card"><h3>全問レビュー</h3>${r.ids.map((id,i)=>{const q=QBY[id]; if(!q) return ""; const sel=r.answers[id]; const correct=sel!=null&&r.order[id][sel]===q.answer;
+   return `<p><strong>${i+1}. ${correct?"○":"×"}</strong> ${linkTerms(q.stem,true)}</p><p class="small">正解：${esc(q.choices[q.answer])}</p><p>${linkTerms(q.explanation,true)}</p>`;}).join("")}</div>`;
+  $("#er-new").addEventListener("click",()=>{examResult=null; renderExam(el);});}
+/* ============ 保存 ============ */
+function renderSaved(el){const items=state.bookmarks;
+  const row=k=>{const [kind,id]=[k.slice(0,1),k.slice(2)];
+    if(kind==="q"&&QBY[id]) return `<tr><td>問題</td><td>${esc(QBY[id].stem.slice(0,80))}</td><td><button data-un="${k}">解除</button></td></tr>`;
+    if(kind==="l"&&LBY[id]) return `<tr><td>レッスン</td><td>${esc(LBY[id].title)}</td><td><button data-un="${k}">解除</button> <button data-openl="${id}">開く</button></td></tr>`;
+    if(kind==="c"&&TBY[id]) return `<tr><td>カード</td><td>${esc(TBY[id].term)}</td><td><button data-un="${k}">解除</button></td></tr>`; return "";};
+  el.innerHTML=`<h2>保存</h2>${items.length?`<table><tr><th>種類</th><th>内容</th><th></th></tr>${items.map(row).join("")}</table>`:`<div class="card"><p>保存した項目はまだありません。</p></div>`}`;
+  el.querySelectorAll("[data-un]").forEach(b=>b.addEventListener("click",()=>{toggleBm(b.dataset.un); renderSaved(el); renderTabs();}));
+  el.querySelectorAll("[data-openl]").forEach(b=>b.addEventListener("click",()=>{curLessonId=b.dataset.openl; curView="lesson"; render();}));}
+/* ============ 分析 ============ */
+function renderAnalysis(el){const qs=modeQuestions(curMode); const st=statsFor(qs);
+  const sections={}; qs.forEach(q=>{sections[q.section]=sections[q.section]||[]; sections[q.section].push(q);});
+  const avgSec=st.att?Math.round(st.sec/st.att):0;
+  el.innerHTML=`<h2>分析</h2>
+  <div class="grid">
+   <div class="card"><h3>初見正答率</h3><p>${fmtPct(st.firstOk,st.first)}（${st.firstOk}/${st.first}）</p></div>
+   <div class="card"><h3>再挑戦正答率</h3><p>${fmtPct(st.retryOk,st.retry)}（${st.retryOk}/${st.retry}）</p></div>
+   <div class="card"><h3>平均解答時間</h3><p>${st.att?avgSec+"秒／問":"—"}</p></div>
+   <div class="card"><h3>到達基準</h3><p>初見正答率の到達基準は95%です。現在は ${fmtPct(st.firstOk,st.first)} です。</p><div class="progress"><div style="width:${st.first?Math.min(100,Math.round(st.firstOk/st.first*100/0.95)):0}%"></div></div></div>
+  </div>
+  <div class="card"><h3>分野別</h3><table><tr><th>分野</th><th>問題数</th><th>初見</th><th>再挑戦</th><th></th></tr>
+  ${Object.entries(sections).map(([sec,sq])=>{const ss=statsFor(sq);return `<tr><td>${esc(sec)}</td><td>${sq.length}</td><td>${fmtPct(ss.firstOk,ss.first)}</td><td>${fmtPct(ss.retryOk,ss.retry)}</td><td><button data-drill="${esc(sec)}">演習する</button></td></tr>`;}).join("")}</table></div>`;
+  el.querySelectorAll("[data-drill]").forEach(b=>b.addEventListener("click",()=>{pracFilter={section:b.dataset.drill,status:"all",query:""}; go("practice");}));}
+/* ============ 用語集 ============ */
+let glossQuery="", glossSection="all";
+function renderGlossary(el){let ts=modeTerms(curMode); const sections=[...new Set(ts.map(t=>t.section).filter(Boolean))];
+  if(glossSection!=="all") ts=ts.filter(t=>t.section===glossSection);
+  if(glossQuery) ts=ts.filter(t=>(t.term+t.def).includes(glossQuery));
+  el.innerHTML=`<h2>用語集</h2><label>検索 <input id="gq" type="search" value="${esc(glossQuery)}"></label>
+  <div class="chips"><button class="chip" data-gs="all" aria-pressed="${glossSection==="all"}">すべて</button>${sections.map(s=>`<button class="chip" data-gs="${esc(s)}" aria-pressed="${glossSection===s}">${esc(s)}</button>`).join("")}</div>
+  ${ts.length?ts.map(t=>`<div class="card"><h3>${esc(t.term)}</h3><p class="small">${esc(modeName(t.mode))}／${esc(t.section)}</p><p>${esc(t.def)}</p><button data-bm="c:${t.id}">${isBm("c:"+t.id)?"保存済み":"保存"}</button></div>`).join(""):`<div class="card"><p>該当する用語はまだありません。</p></div>`}`;
+  $("#gq").addEventListener("input",e=>{glossQuery=e.target.value; renderGlossary(el); const n=$("#gq"); n.focus(); n.setSelectionRange(n.value.length,n.value.length);});
+  el.querySelectorAll("[data-gs]").forEach(b=>b.addEventListener("click",()=>{glossSection=b.dataset.gs; renderGlossary(el);}));
+  el.querySelectorAll("[data-bm]").forEach(b=>b.addEventListener("click",()=>{toggleBm(b.dataset.bm); renderGlossary(el);}));}
+</script>
+<script>
+"use strict";
+/* ============ 単語帳 ============ */
+let cardSession=null; // {ids, idx, flipped}
+function cardLevel(tid){const c=state.cards[tid]; return c&&c.level!=null?c.level:null;}
+function startCards(ids){cardSession={ids:[...ids],idx:0,flipped:false}; render();}
+function renderCards(el){const ts=modeTerms(curMode); const f=state.cardPrefs.filter;
+  const counts={all:ts.length,2:0,1:0,0:0,none:0,due:0};
+  ts.forEach(t=>{const lv=cardLevel(t.id); if(lv==null) counts.none++; else counts[lv]++; const c=state.cards[t.id]; if(c&&c.due&&c.due<=Date.now()) counts.due++;});
+  if(!cardSession){el.innerHTML=`<h2>単語帳</h2>
+   <div class="chips" role="group" aria-label="自己評価フィルタ">
+    ${[["all","すべて",counts.all],["2","知ってる",counts[2]],["1","あいまい",counts[1]],["0","知らない",counts[0]],["none","未評価",counts.none],["due","期限到来",counts.due]].map(([v,n,c])=>`<button class="chip" data-cf="${v}" aria-pressed="${String(f)===v}">${n} ${c}</button>`).join("")}
+    <button class="chip" id="cbm" aria-pressed="false">保存のみ</button></div>
+   <label>出題方向 <select id="cdir"><option value="term2def" ${state.cardPrefs.direction==="term2def"?"selected":""}>用語 → 定義</option><option value="def2term" ${state.cardPrefs.direction==="def2term"?"selected":""}>定義 → 用語</option></select></label>
+   <p><button class="primary" id="cstart" ${ts.length?"":"disabled"}>カードを始める</button></p>`;
+   el.querySelectorAll("[data-cf]").forEach(b=>b.addEventListener("click",()=>{state.cardPrefs.filter=b.dataset.cf; save(); renderCards(el);}));
+   $("#cbm").addEventListener("click",e=>{state.cardPrefs.filter="saved"; save(); renderCards(el);});
+   $("#cdir").addEventListener("change",e=>{state.cardPrefs.direction=e.target.value; save();});
+   $("#cstart").addEventListener("click",()=>{let pool=ts.filter(t=>{const lv=cardLevel(t.id); const c=state.cards[t.id];
+     if(f==="all") return true; if(f==="none") return lv==null; if(f==="due") return c&&c.due&&c.due<=Date.now(); if(f==="saved") return isBm("c:"+t.id); return String(lv)===String(f);});
+     if(!pool.length) pool=ts; startCards(shuffle(pool.map(t=>t.id)));});
+   return;}
+  if(cardSession.idx>=cardSession.ids.length){el.innerHTML=`<div class="card"><h2>完了</h2><p>今回のカードは終わりました。</p><button class="primary" id="cback">単語帳に戻る</button></div>`; cardSession=null; $("#cback").addEventListener("click",()=>render()); return;}
+  const t=TBY[cardSession.ids[cardSession.idx]]; const dir=state.cardPrefs.direction;
+  const front=dir==="term2def"?t.term:t.def, back=dir==="term2def"?t.def:t.term;
+  el.innerHTML=`<h2>単語帳 ${cardSession.idx+1} ／ ${cardSession.ids.length}</h2>
+  <div class="card flash" id="flash" role="button" tabindex="0" aria-label="カードをめくる"><div>${esc(cardSession.flipped?back:front)}</div><div class="small">${cardSession.flipped?"":"タップで裏返す"}</div></div>
+  ${cardSession.flipped?`<div class="chips"><button data-lv="2">知ってる</button><button data-lv="1">あいまい</button><button data-lv="0">知らない</button></div>`:`<p><button id="cskip">次へ（評価しない）</button></p>`}
+  <p><button data-bm="c:${t.id}">${isBm("c:"+t.id)?"保存済み":"保存"}</button> <button id="cend">終わる</button></p>`;
+  const flip=()=>{cardSession.flipped=true; renderCards(el);};
+  $("#flash").addEventListener("click",flip);
+  $("#flash").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault(); flip();}});
+  el.querySelectorAll("[data-lv]").forEach(b=>b.addEventListener("click",()=>{cardSrs(t.id,Number(b.dataset.lv)); cardSession.idx++; cardSession.flipped=false; renderCards(el);}));
+  const sk=$("#cskip"); if(sk) sk.addEventListener("click",()=>{cardSession.idx++; cardSession.flipped=false; renderCards(el);});
+  el.querySelector("[data-bm]").addEventListener("click",e=>{toggleBm(e.target.dataset.bm); renderCards(el);});
+  $("#cend").addEventListener("click",()=>{cardSession=null; render();});
+  /* スワイプ送りは未回答扱い：記録を書かず、既存評価を上書きしない */
+  let sx=null; const fl=$("#flash");
+  fl.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;},{passive:true});
+  fl.addEventListener("touchend",e=>{if(sx==null) return; const dx=e.changedTouches[0].clientX-sx; sx=null;
+    if(Math.abs(dx)>50){cardSession.idx++; cardSession.flipped=false; renderCards(el);}},{passive:true});}
+/* ============ 設定 ============ */
+function renderSettings(el){const st=state.settings;
+  el.innerHTML=`<h2>設定</h2><div class="card">
+  <label>テーマ <select id="s-theme"><option value="system" ${st.theme==="system"?"selected":""}>端末に合わせる</option><option value="light" ${st.theme==="light"?"selected":""}>ライト</option><option value="dark" ${st.theme==="dark"?"selected":""}>ダーク</option></select></label>
+  <label>起動時のモード <select id="s-start"><option value="last" ${st.startMode==="last"?"selected":""}>前回のモード</option>${MODES.map(m=>`<option value="${m.id}" ${st.startMode===m.id?"selected":""}>${esc(m.name)}</option>`).join("")}</select></label>
+  <label>文字サイズ <select id="s-font"><option value="small" ${st.fontSize==="small"?"selected":""}>小</option><option value="medium" ${st.fontSize==="medium"?"selected":""}>中</option><option value="large" ${st.fontSize==="large"?"selected":""}>大</option></select></label>
+  <label>表示密度 <select id="s-density"><option value="standard" ${st.density==="standard"?"selected":""}>標準</option><option value="compact" ${st.density==="compact"?"selected":""}>コンパクト</option></select></label>
+  <label><input type="checkbox" id="s-motion" ${st.reduceMotion?"checked":""}> アニメーションを抑制する</label>
+  <label>1日の学習目標（分） <input id="s-goal" type="number" min="1" max="600" value="${st.dailyGoalMin}"></label>
+  <p class="small">教材バージョン：${esc(CONTENT_VERSION)}</p></div>
+  <div class="card"><h3>学習記録</h3>
+  <p><button id="s-export">エクスポートする</button></p>
+  <label>インポート <input id="s-import" type="file" accept="application/json"></label>
+  <div id="import-preview"></div>
+  <p><button class="danger" id="s-reset">記録を初期化する</button></p></div>`;
+  const bind=(id,key,conv)=>{const n=$(id); n.addEventListener("change",()=>{state.settings[key]=conv?conv(n):n.value; applySettings(); save();});};
+  bind("#s-theme","theme"); bind("#s-start","startMode"); bind("#s-font","fontSize"); bind("#s-density","density");
+  $("#s-motion").addEventListener("change",e=>{state.settings.reduceMotion=e.target.checked; applySettings(); save();});
+  $("#s-goal").addEventListener("change",e=>{state.settings.dailyGoalMin=Math.max(1,Number(e.target.value)||30); save();});
+  $("#s-export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,1)],{type:"application/json"}); const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="ds-master-state.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);});
+  $("#s-import").addEventListener("change",e=>{const file=e.target.files[0]; if(!file) return;
+    file.text().then(txt=>{let p; try{p=JSON.parse(txt);}catch(_){alert("読み込めませんでした。JSONファイルではありません。"); return;}
+      const valid=p&&typeof p==="object"&&p.schemaVersion===1&&p.settings&&typeof p.settings==="object"&&p.answers&&typeof p.answers==="object";
+      if(!valid){alert("読み込めませんでした。このアプリの記録形式ではありません。"); return;}
+      const cnt=Object.keys(p.answers||{}).length, hist=Array.isArray(p.examHistory)?p.examHistory.length:0;
+      $("#import-preview").innerHTML=`<p>回答記録 ${cnt}件／模試履歴 ${hist}件を取り込みます。現在の記録は取り込み前に退避されます。</p><button class="primary" id="imp-ok">この内容で取り込む</button>`;
+      $("#imp-ok").addEventListener("click",()=>{try{const cur=localStorage.getItem(KEY); if(cur) localStorage.setItem(IMPORT_BACKUP_KEY,cur);}catch(_){}
+        state=mergeState(p); save(); applySettings(); alert("取り込みが完了しました。"); go("home");});});});
+  $("#s-reset").addEventListener("click",()=>{if(!confirm("学習記録をすべて初期化しますか？")) return;
+    try{const cur=localStorage.getItem(KEY); if(cur) localStorage.setItem(BACKUP_KEY,cur);}catch(_){}
+    state=defaultState(); save(); applySettings(); go("home");});}
+/* ============ 初期化 ============ */
+applySettings();
+render();
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>

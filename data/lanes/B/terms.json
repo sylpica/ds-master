@@ -1,0 +1,1090 @@
+[
+ {
+  "id": "DSC-T001",
+  "mode": "datascience",
+  "scopeId": "DSC-01",
+  "term": "ベクトル",
+  "definition": "数を順序を持って並べたもの。1件の観測データの特徴の集まりを表す",
+  "note": "顧客1人は「年齢・購入金額・来店回数」のベクトルとして表せる"
+ },
+ {
+  "id": "DSC-T002",
+  "mode": "datascience",
+  "scopeId": "DSC-01",
+  "term": "内積",
+  "definition": "2つのベクトルの対応する成分の積の合計",
+  "note": "値が大きいほど向きが近いことに対応し、類似度の土台になる"
+ },
+ {
+  "id": "DSC-T003",
+  "mode": "datascience",
+  "scopeId": "DSC-01",
+  "term": "行列",
+  "definition": "数を縦横に並べた表。行列とベクトルの積は重み付き合計を複数作る操作に対応する",
+  "note": "データセット全体を行列として扱うのが基本形"
+ },
+ {
+  "id": "DSC-T004",
+  "mode": "datascience",
+  "scopeId": "DSC-01",
+  "term": "スカラー",
+  "definition": "ベクトルや行列と区別される、単一の数値",
+  "note": "ベクトルにスカラーを掛けると向きを保ったまま長さが変わる"
+ },
+ {
+  "id": "DSC-T005",
+  "mode": "datascience",
+  "scopeId": "DSC-01",
+  "term": "導関数",
+  "definition": "関数の各点における瞬間の変化率を与える関数",
+  "note": "損失を小さくする方向を知るために使われる"
+ },
+ {
+  "id": "DSC-T006",
+  "mode": "datascience",
+  "scopeId": "DSC-01",
+  "term": "接線の傾き",
+  "definition": "グラフ上の点における導関数の値。局所的な増減の速さを表す",
+  "note": "傾きが負なら、その点では関数は減少している"
+ },
+ {
+  "id": "DSC-T007",
+  "mode": "datascience",
+  "scopeId": "DSC-01",
+  "term": "定積分",
+  "definition": "区間における関数の蓄積量。グラフと軸に囲まれた面積に対応する",
+  "note": "確率密度の全面積が1になる性質はこの読みに基づく"
+ },
+ {
+  "id": "DSC-T008",
+  "mode": "datascience",
+  "scopeId": "DSC-01",
+  "term": "和集合",
+  "definition": "2つの集合の少なくとも一方に属する要素の集まり",
+  "note": "記号は A∪B。要指数は包除の式で求める"
+ },
+ {
+  "id": "DSC-T009",
+  "mode": "datascience",
+  "scopeId": "DSC-01",
+  "term": "積集合",
+  "definition": "2つの集合の両方に属する要素の集まり",
+  "note": "記号は A∩B。条件の「かつ」での絞り込みに対応する"
+ },
+ {
+  "id": "DSC-T010",
+  "mode": "datascience",
+  "scopeId": "DSC-01",
+  "term": "補集合",
+  "definition": "全体集合の中で、ある集合に属さない要素の集まり",
+  "note": "余事象の確率 1-P(A) と結びつく"
+ },
+ {
+  "id": "DSC-T011",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "母集団",
+  "definition": "推論の対象となる全体の集まり",
+  "note": "知りたいのは母集団の性質であり、標本はその手がかり"
+ },
+ {
+  "id": "DSC-T012",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "標本",
+  "definition": "母集団から取り出された一部の観測の集まり",
+  "note": "標本の取り方が推定の偏りを左右する"
+ },
+ {
+  "id": "DSC-T013",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "平均値",
+  "definition": "値の合計を件数で割った代表値",
+  "note": "外れ値の影響を受けやすい点に注意する"
+ },
+ {
+  "id": "DSC-T014",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "中央値",
+  "definition": "値を並べ替えたとき中央に来る代表値",
+  "note": "外れ値の影響を受けにくい"
+ },
+ {
+  "id": "DSC-T015",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "最頻値",
+  "definition": "最も頻繁に現れる値",
+  "note": "カテゴリデータでも使える代表値"
+ },
+ {
+  "id": "DSC-T016",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "分散",
+  "definition": "平均からのずれの2乗の平均。ばらつきの大きさを表す",
+  "note": "単位が元の2乗になるため、解釈には標準偏差を併用することが多い"
+ },
+ {
+  "id": "DSC-T017",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "標準偏差",
+  "definition": "分散の平方根。元の単位でばらつきを表す",
+  "note": "標準化の割る数として使われる"
+ },
+ {
+  "id": "DSC-T018",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "不偏分散",
+  "definition": "標本から母分散を推定する際に分母を n-1 とした分散",
+  "note": "標本分散のままでは母分散を小さめに見積もる偏りを補正する"
+ },
+ {
+  "id": "DSC-T019",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "標準誤差",
+  "definition": "標本平均などの推定値自体のばらつきの大きさ",
+  "note": "標本サイズの平方根に反比例して小さくなる"
+ },
+ {
+  "id": "DSC-T020",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "信頼区間",
+  "definition": "推定手続きの性質として母数を含むと考える幅",
+  "note": "95%信頼区間は手続きを繰り返したときの割合を述べたもの"
+ },
+ {
+  "id": "DSC-T021",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "点推定",
+  "definition": "母数を1つの値で推し当てる推定方法",
+  "note": "標本平均による母平均の推定が代表例"
+ },
+ {
+  "id": "DSC-T022",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "四分位範囲",
+  "definition": "第3四分位数と第1四分位数の差。中央付近のばらつきを表す",
+  "note": "外れ値の影響を受けにくく、箱ひげ図で使われる"
+ },
+ {
+  "id": "DSC-T023",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "帰無仮説",
+  "definition": "検定でまず置かれる「差がない」等の仮説",
+  "note": "棄却するかどうかが検定の判断になる"
+ },
+ {
+  "id": "DSC-T024",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "対立仮説",
+  "definition": "帰無仮説と対になる「差がある」等の仮説",
+  "note": "研究で示したい主張をこちらに置くことが多い"
+ },
+ {
+  "id": "DSC-T025",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "p値",
+  "definition": "帰無仮説が正しいもとで、観測以上に極端な結果が得られる確率",
+  "note": "帰無仮説が誤りである確率ではない"
+ },
+ {
+  "id": "DSC-T026",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "有意水準",
+  "definition": "第一種の過誤を許容する確率の上限。検定前に決める",
+  "note": "慣例は0.05だが、業務上の損失で決めるべきもの"
+ },
+ {
+  "id": "DSC-T027",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "第一種の過誤",
+  "definition": "帰無仮説が正しいのに棄却してしまう誤り",
+  "note": "誤報に当たる"
+ },
+ {
+  "id": "DSC-T028",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "第二種の過誤",
+  "definition": "対立仮説が正しいのに帰無仮説を棄却できない誤り",
+  "note": "見逃しに当たる"
+ },
+ {
+  "id": "DSC-T029",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "検出力",
+  "definition": "対立仮説が正しいときに正しく棄却できる確率",
+  "note": "1から第二種の過誤の確率を引いたもの"
+ },
+ {
+  "id": "DSC-T030",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "効果量",
+  "definition": "差や関係の大きさそのものを表す量",
+  "note": "有意かどうかと、実質的な大きさは分けて読む"
+ },
+ {
+  "id": "DSC-T031",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "相関関係",
+  "definition": "2変数が連動して変動する関係",
+  "note": "因果関係とは区別される"
+ },
+ {
+  "id": "DSC-T032",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "因果関係",
+  "definition": "一方が他方を変化させる関係",
+  "note": "主張には交絡の排除など設計上の根拠が要る"
+ },
+ {
+  "id": "DSC-T033",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "交絡",
+  "definition": "対象とする2変数の両方に影響し、見かけの関係を作る第三の要因",
+  "note": "層別や統制、ランダム化で対処する"
+ },
+ {
+  "id": "DSC-T034",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "ランダム化",
+  "definition": "対象を群へ無作為に割り付けること",
+  "note": "未知の交絡要因まで平均的に均せる"
+ },
+ {
+  "id": "DSC-T035",
+  "mode": "datascience",
+  "scopeId": "DSC-03",
+  "term": "分析設計",
+  "definition": "課題から問い・仮説・評価指標・データ要件を具体化する設計作業",
+  "note": "手法の選択より前に行う工程"
+ },
+ {
+  "id": "DSC-T036",
+  "mode": "datascience",
+  "scopeId": "DSC-03",
+  "term": "データ入手計画",
+  "definition": "必要なデータの入手手段・費用・期間・利用条件を定める計画",
+  "note": "ラベルの入手可能性の確認を含む"
+ },
+ {
+  "id": "DSC-T037",
+  "mode": "datascience",
+  "scopeId": "DSC-03",
+  "term": "検証可能性",
+  "definition": "仮説がデータで真偽を判定できる形になっていること",
+  "note": "対象期間と比較軸の明示が条件になる"
+ },
+ {
+  "id": "DSC-T038",
+  "mode": "datascience",
+  "scopeId": "DSC-03",
+  "term": "データ要件",
+  "definition": "分析に必要な項目・粒度・期間・更新頻度を定めたもの",
+  "note": "要件を満たさないデータでは問いに答えられない"
+ },
+ {
+  "id": "DSC-T039",
+  "mode": "datascience",
+  "scopeId": "DSC-03",
+  "term": "評価指標",
+  "definition": "分析や施策の良し悪しを測る物差し",
+  "note": "精度指標と業務指標の両面で用意する"
+ },
+ {
+  "id": "DSC-T040",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "単純無作為抽出",
+  "definition": "母集団の各要素を等しい確率で選ぶ抽出方法",
+  "note": "偏りにくい抽出の基本形"
+ },
+ {
+  "id": "DSC-T041",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "層別抽出",
+  "definition": "母集団を層に分け、各層から抽出する方法",
+  "note": "層内のばらつきが小さいときに効率が良い"
+ },
+ {
+  "id": "DSC-T042",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "便宜的抽出",
+  "definition": "手近な対象だけを集める抽出方法",
+  "note": "母集団を代表しない危険が高い"
+ },
+ {
+  "id": "DSC-T043",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "標本誤差",
+  "definition": "標本から得た推定値と母数のずれのうち、抽出の偶然による部分",
+  "note": "標本サイズを増やすと縮む"
+ },
+ {
+  "id": "DSC-T044",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "欠損値",
+  "definition": "記録されるべき値が存在しない状態",
+  "note": "発生の仕方によって対処が変わる"
+ },
+ {
+  "id": "DSC-T045",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "外れ値",
+  "definition": "他の値から大きく離れた値",
+  "note": "誤入力と真の異常値の見分けが先決"
+ },
+ {
+  "id": "DSC-T046",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "データクレンジング",
+  "definition": "データの不備を点検し、分析に使える形に整える作業",
+  "note": "判断と件数の記録を残すことが作法"
+ },
+ {
+  "id": "DSC-T047",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "表記ゆれ",
+  "definition": "同じ対象が異なる表記で記録される状態",
+  "note": "集計前に統一ルールを定めて処理する"
+ },
+ {
+  "id": "DSC-T048",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "重複",
+  "definition": "同じ対象が複数回記録される状態",
+  "note": "主キーとなる項目で判定する"
+ },
+ {
+  "id": "DSC-T049",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "平均値代入",
+  "definition": "欠損を平均値で埋める方法",
+  "note": "分布のばらつきを小さく見せる副作用がある"
+ },
+ {
+  "id": "DSC-T050",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "標準化",
+  "definition": "各値から平均を引き標準偏差で割る変換",
+  "note": "尺度の異なる変数を比較可能にする"
+ },
+ {
+  "id": "DSC-T051",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "ワンホットエンコーディング",
+  "definition": "カテゴリごとに該当の有無を0と1で表す列を作る変換",
+  "note": "カテゴリ数だけ列が増える"
+ },
+ {
+  "id": "DSC-T052",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "ダミー変数",
+  "definition": "カテゴリの該当を0と1で表した変数",
+  "note": "ワンホットエンコーディングで作られる列を指す"
+ },
+ {
+  "id": "DSC-T053",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "対数変換",
+  "definition": "値に対数を取る変換",
+  "note": "裾の長い分布で大きな値の間隔を圧縮する"
+ },
+ {
+  "id": "DSC-T054",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "ビニング",
+  "definition": "連続値を区間に分けてカテゴリ化する操作",
+  "note": "外れ値の影響を抑える反面、区間内の差は捨てられる"
+ },
+ {
+  "id": "DSC-T055",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "特徴量",
+  "definition": "モデルの入力として用いる、データから作られた変数",
+  "note": "業務知識の投入で質が変わる"
+ },
+ {
+  "id": "DSC-T056",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "特徴量エンジニアリング",
+  "definition": "予測に役立つ特徴量を設計・作成する作業",
+  "note": "情報漏洩を避ける設計が前提になる"
+ },
+ {
+  "id": "DSC-T057",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "情報漏洩",
+  "definition": "予測時点で得られない情報が学習や評価に混入すること",
+  "note": "評価を水増しし、本番で再現しない性能になる"
+ },
+ {
+  "id": "DSC-T058",
+  "mode": "datascience",
+  "scopeId": "DSC-06",
+  "term": "棒グラフ",
+  "definition": "量を棒の長さで表すグラフ。カテゴリ間の比較に適する",
+  "note": "縦軸は0から始めるのが原則"
+ },
+ {
+  "id": "DSC-T059",
+  "mode": "datascience",
+  "scopeId": "DSC-06",
+  "term": "折れ線グラフ",
+  "definition": "点を線で結び推移を表すグラフ",
+  "note": "時間に沿った変化の表現に適する"
+ },
+ {
+  "id": "DSC-T060",
+  "mode": "datascience",
+  "scopeId": "DSC-06",
+  "term": "散布図",
+  "definition": "2変数を軸に観測を点で描くグラフ",
+  "note": "関係の有無・向き・形と外れ値を確認できる"
+ },
+ {
+  "id": "DSC-T061",
+  "mode": "datascience",
+  "scopeId": "DSC-06",
+  "term": "ヒストグラム",
+  "definition": "区間ごとの度数を棒で表し分布の形を見るグラフ",
+  "note": "区間の幅の選び方で印象が変わる"
+ },
+ {
+  "id": "DSC-T062",
+  "mode": "datascience",
+  "scopeId": "DSC-06",
+  "term": "箱ひげ図",
+  "definition": "中央値・四分位範囲・外れ値を要約して描くグラフ",
+  "note": "複数グループの分布比較に向く"
+ },
+ {
+  "id": "DSC-T063",
+  "mode": "datascience",
+  "scopeId": "DSC-06",
+  "term": "円グラフ",
+  "definition": "構成比を扇形の角度で表すグラフ",
+  "note": "近い割合同士の比較には弱い"
+ },
+ {
+  "id": "DSC-T064",
+  "mode": "datascience",
+  "scopeId": "DSC-06",
+  "term": "軸の切り取り",
+  "definition": "軸の範囲を途中から始めて差を誇張する表現",
+  "note": "棒グラフでは特に誤読を招く"
+ },
+ {
+  "id": "DSC-T065",
+  "mode": "datascience",
+  "scopeId": "DSC-06",
+  "term": "意味抽出",
+  "definition": "可視化から言えることと言えないことを言語化する工程",
+  "note": "次の分析や施策への接続点になる"
+ },
+ {
+  "id": "DSC-T066",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "回帰",
+  "definition": "連続値を予測する手法の総称",
+  "note": "説明変数と目的変数の関係を数式で表す"
+ },
+ {
+  "id": "DSC-T067",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "分類",
+  "definition": "カテゴリを予測する手法の総称",
+  "note": "解約の有無のような二値分類が代表例"
+ },
+ {
+  "id": "DSC-T068",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "回帰係数",
+  "definition": "説明変数の変化に対する予測値の変化の向きと大きさ",
+  "note": "因果の証明にはならない"
+ },
+ {
+  "id": "DSC-T069",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "決定係数",
+  "definition": "目的変数のばらつきのうちモデルが説明できた割合",
+  "note": "R²で表され、変数を増やすと下がらない性質がある"
+ },
+ {
+  "id": "DSC-T070",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "混同行列",
+  "definition": "分類の予測と実際をクロス集計した表",
+  "note": "精度指標はすべてこの表から計算する"
+ },
+ {
+  "id": "DSC-T071",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "正解率",
+  "definition": "予測全体のうち正しかった割合",
+  "note": "クラスの偏りが大きい場合は評価を誤らせる"
+ },
+ {
+  "id": "DSC-T072",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "適合率",
+  "definition": "陽性と予測した中で実際に陽性の割合",
+  "note": "誤報のコストが高い場面で重視する"
+ },
+ {
+  "id": "DSC-T073",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "再現率",
+  "definition": "実際に陽性の中で的中した割合",
+  "note": "見逃しが重大な場面で重視する"
+ },
+ {
+  "id": "DSC-T074",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "過学習",
+  "definition": "学習データの偶然の癖まで覚え、未知データでの性能が落ちる状態",
+  "note": "評価は未知データで行って検出する"
+ },
+ {
+  "id": "DSC-T075",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "汎化性能",
+  "definition": "未知のデータに対するモデルの性能",
+  "note": "モデル評価の本来の対象"
+ },
+ {
+  "id": "DSC-T076",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "交差検証",
+  "definition": "データの分割を繰り返して評価を平均する方法",
+  "note": "評価の安定を高める"
+ },
+ {
+  "id": "DSC-T077",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "教師あり学習",
+  "definition": "入力と正解ラベルのペアから対応関係を学ぶ枠組み",
+  "note": "回帰と分類が該当する"
+ },
+ {
+  "id": "DSC-T078",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "教師なし学習",
+  "definition": "ラベルなしにデータの構造を見つける枠組み",
+  "note": "クラスタリングや次元削減が代表例"
+ },
+ {
+  "id": "DSC-T079",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "強化学習",
+  "definition": "行動の結果の報酬を最大化するよう方策を学ぶ枠組み",
+  "note": "試行錯誤が学習の源泉になる"
+ },
+ {
+  "id": "DSC-T080",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "エージェント",
+  "definition": "強化学習で環境に行動する主体",
+  "note": "方策に従って行動し報酬を受け取る"
+ },
+ {
+  "id": "DSC-T081",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "報酬",
+  "definition": "強化学習で行動の良し悪しを数値化したフィードバック",
+  "note": "報酬の設計が学習結果を左右する"
+ },
+ {
+  "id": "DSC-T082",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "ニューラルネットワーク",
+  "definition": "ニューロンを層状に重ねたモデル",
+  "note": "重み付き合計と活性化関数の変換が単位になる"
+ },
+ {
+  "id": "DSC-T083",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "活性化関数",
+  "definition": "ニューロンの出力に非線形の変換を加える関数",
+  "note": "これがないと層を重ねても線形のままになる"
+ },
+ {
+  "id": "DSC-T084",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "深層学習",
+  "definition": "多層のニューラルネットワークによる学習手法",
+  "note": "特徴の抽出自体を学習できる"
+ },
+ {
+  "id": "DSC-T085",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "損失関数",
+  "definition": "予測と正解の誤差を数値化する関数",
+  "note": "学習はこの値を小さくする方向へ進む"
+ },
+ {
+  "id": "DSC-T086",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "時系列データ",
+  "definition": "時間の順序を持つ観測の列",
+  "note": "順序自体が情報であり、分割では時間順を保つ"
+ },
+ {
+  "id": "DSC-T087",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "トレンド",
+  "definition": "時系列の長期的な傾向成分",
+  "note": "季節性と分けて読む"
+ },
+ {
+  "id": "DSC-T088",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "季節性",
+  "definition": "時系列の周期的に繰り返す変動成分",
+  "note": "前年同月比は季節性を避ける読み方の一つ"
+ },
+ {
+  "id": "DSC-T089",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "移動平均",
+  "definition": "近傍の平均で系列を滑らかにする方法",
+  "note": "区間が長いほど滑らかだが変化への反応は鈍る"
+ },
+ {
+  "id": "DSC-T090",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "クラスタリング",
+  "definition": "似た観測をグループにまとめる教師なし学習",
+  "note": "グループの意味づけは分析者の仕事"
+ },
+ {
+  "id": "DSC-T091",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "重心",
+  "definition": "クラスタの中心を表す点",
+  "note": "k-meansでは割り当ての基準になる"
+ },
+ {
+  "id": "DSC-T092",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "k-means",
+  "definition": "最も近い重心への割り当てと重心更新を繰り返すクラスタリング手法",
+  "note": "クラスタ数は分析者が与える"
+ },
+ {
+  "id": "DSC-T093",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "ノード",
+  "definition": "ネットワークの構成要素である点",
+  "note": "人や物事を表す"
+ },
+ {
+  "id": "DSC-T094",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "エッジ",
+  "definition": "ノード同士の関係を表す線",
+  "note": "向きのある関係とない関係がある"
+ },
+ {
+  "id": "DSC-T095",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "次数",
+  "definition": "あるノードにつながるエッジの数",
+  "note": "構造上の要所の候補を見つける指標"
+ },
+ {
+  "id": "DSC-T096",
+  "mode": "datascience",
+  "scopeId": "DSC-08",
+  "term": "レコメンド",
+  "definition": "利用者の好みに合うアイテムを提示する仕組み",
+  "note": "協調フィルタリングとコンテンツベースが基本形"
+ },
+ {
+  "id": "DSC-T097",
+  "mode": "datascience",
+  "scopeId": "DSC-08",
+  "term": "協調フィルタリング",
+  "definition": "行動履歴の類似から評価を予測する推薦方式",
+  "note": "履歴のない対象に弱い"
+ },
+ {
+  "id": "DSC-T098",
+  "mode": "datascience",
+  "scopeId": "DSC-08",
+  "term": "コンテンツベース",
+  "definition": "アイテムの属性と好みの属性の合致で推薦する方式",
+  "note": "新規アイテムに強いが似たものに閉じやすい"
+ },
+ {
+  "id": "DSC-T099",
+  "mode": "datascience",
+  "scopeId": "DSC-08",
+  "term": "コールドスタート問題",
+  "definition": "履歴のない新規利用者・新規アイテムに推薦できない問題",
+  "note": "方式の併用で補う"
+ },
+ {
+  "id": "DSC-T100",
+  "mode": "datascience",
+  "scopeId": "DSC-08",
+  "term": "コサイン類似度",
+  "definition": "内積を長さで割って正規化した類似度の指標",
+  "note": "向きの近さだけを見る"
+ },
+ {
+  "id": "DSC-T101",
+  "mode": "datascience",
+  "scopeId": "DSC-09",
+  "term": "自然言語処理",
+  "definition": "人間の言語を機械で処理する技術分野",
+  "note": "分かち書きと数値化が入口になる"
+ },
+ {
+  "id": "DSC-T102",
+  "mode": "datascience",
+  "scopeId": "DSC-09",
+  "term": "形態素解析",
+  "definition": "文章を意味を持つ最小単位に分割し品詞などを付ける処理",
+  "note": "日本語テキスト処理の基本工程"
+ },
+ {
+  "id": "DSC-T103",
+  "mode": "datascience",
+  "scopeId": "DSC-09",
+  "term": "画像認識",
+  "definition": "画像の内容を分類・検出する処理",
+  "note": "画素の数値から特徴を抽出して判断する"
+ },
+ {
+  "id": "DSC-T104",
+  "mode": "datascience",
+  "scopeId": "DSC-09",
+  "term": "音声認識",
+  "definition": "音声をテキストに変換する処理",
+  "note": "音の特徴から言語の単位へ変換する"
+ },
+ {
+  "id": "DSC-T105",
+  "mode": "datascience",
+  "scopeId": "DSC-09",
+  "term": "動画認識",
+  "definition": "動画の内容を認識する処理",
+  "note": "画像の連続として時間方向の情報も扱う"
+ },
+ {
+  "id": "DSC-T106",
+  "mode": "datascience",
+  "scopeId": "DSC-10",
+  "term": "大規模言語モデル",
+  "definition": "大量のテキストで学習した大規模な言語モデル",
+  "note": "次のトークンの確率予測で文章を生成する"
+ },
+ {
+  "id": "DSC-T107",
+  "mode": "datascience",
+  "scopeId": "DSC-10",
+  "term": "トークン",
+  "definition": "モデルがテキストを扱う際の分割単位",
+  "note": "コンテキストの長さはトークン数で数える"
+ },
+ {
+  "id": "DSC-T108",
+  "mode": "datascience",
+  "scopeId": "DSC-10",
+  "term": "事前学習",
+  "definition": "大量のテキストで言語のパターンを学ぶ学習段階",
+  "note": "汎用の能力の土台になる"
+ },
+ {
+  "id": "DSC-T109",
+  "mode": "datascience",
+  "scopeId": "DSC-10",
+  "term": "ファインチューニング",
+  "definition": "事前学習済みモデルを特定用途に合わせて追加学習する調整",
+  "note": "パラメータを更新する"
+ },
+ {
+  "id": "DSC-T110",
+  "mode": "datascience",
+  "scopeId": "DSC-10",
+  "term": "プロンプト",
+  "definition": "モデルへの指示文",
+  "note": "役割・条件・出力形式の明記が応答の安定に効く"
+ },
+ {
+  "id": "DSC-T111",
+  "mode": "datascience",
+  "scopeId": "DSC-10",
+  "term": "ハルシネーション",
+  "definition": "もっともらしいが事実と異なる内容を生成する現象",
+  "note": "重要な出力は一次情報で検証する"
+ },
+ {
+  "id": "DSC-T112",
+  "mode": "datascience",
+  "scopeId": "DSC-10",
+  "term": "コンテキストウィンドウ",
+  "definition": "モデルが一度に扱える文脈のトークン数の上限",
+  "note": "長い資料では分割や検索との組み合わせが要る"
+ },
+ {
+  "id": "DSC-T113",
+  "mode": "datascience",
+  "scopeId": "DSC-10",
+  "term": "パラメータ",
+  "definition": "学習によって調整されるモデル内部の数値の総称",
+  "note": "規模の大きさを示す指標の一つ"
+ },
+ {
+  "id": "DSC-T114",
+  "mode": "datascience",
+  "scopeId": "DSC-01",
+  "term": "ベクトルの大きさ",
+  "definition": "成分の2乗和の平方根で表されるベクトルの長さ",
+  "note": "コサイン類似度では内積を大きさで割って正規化する"
+ },
+ {
+  "id": "DSC-T115",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "事象",
+  "definition": "起こりうる結果の集まり。確率が割り当てられる対象",
+  "note": "集合の言葉で表され、和事象・積事象が集合演算に対応する"
+ },
+ {
+  "id": "DSC-T116",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "条件付き確率",
+  "definition": "ある事象が起きたという条件のもとでの、別の事象の確率",
+  "note": "分母が条件の範囲に絞られる点が通常の確率と異なる"
+ },
+ {
+  "id": "DSC-T117",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "正規分布",
+  "definition": "平均を中心に左右対称な釣鐘型の分布",
+  "note": "多くの統計的手法の前提として現れる基本分布"
+ },
+ {
+  "id": "DSC-T118",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "独立",
+  "definition": "一方の発生が他方の確率に影響しない事象同士の関係",
+  "note": "独立でない事象では確率の積の公式がそのまま使えない"
+ },
+ {
+  "id": "DSC-T119",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "名義尺度",
+  "definition": "分類のためだけに数値を割り当てた尺度",
+  "note": "色の番号のように大小や間隔に意味がない"
+ },
+ {
+  "id": "DSC-T120",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "順序尺度",
+  "definition": "順序に意味があるが間隔が等しいとは限らない尺度",
+  "note": "満足度のアンケート段階などが該当する"
+ },
+ {
+  "id": "DSC-T121",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "間隔尺度",
+  "definition": "間隔に意味があるが原点が絶対的でない尺度",
+  "note": "気温（摂氏）は比を取ることに意味がない"
+ },
+ {
+  "id": "DSC-T122",
+  "mode": "datascience",
+  "scopeId": "DSC-02",
+  "term": "比例尺度",
+  "definition": "間隔と原点の両方に意味があり比が取れる尺度",
+  "note": "金額や長さが該当する"
+ },
+ {
+  "id": "DSC-T123",
+  "mode": "datascience",
+  "scopeId": "DSC-03",
+  "term": "粒度",
+  "definition": "データが記録される単位の細かさ",
+  "note": "顧客単位か取引単位かで分析できることが変わる"
+ },
+ {
+  "id": "DSC-T124",
+  "mode": "datascience",
+  "scopeId": "DSC-05",
+  "term": "主キー",
+  "definition": "表の中で行を一意に識別するための項目",
+  "note": "重複判定の基準として使う"
+ },
+ {
+  "id": "DSC-T125",
+  "mode": "datascience",
+  "scopeId": "DSC-06",
+  "term": "ヒートマップ",
+  "definition": "値の大小を色の濃淡で表す表現",
+  "note": "行列状のデータのパターン確認に向く"
+ },
+ {
+  "id": "DSC-T126",
+  "mode": "datascience",
+  "scopeId": "DSC-06",
+  "term": "二重軸",
+  "definition": "左右に異なる軸を持つグラフ表現",
+  "note": "無関係な系列を重ねて相関を演出する誤用に注意する"
+ },
+ {
+  "id": "DSC-T127",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "説明変数",
+  "definition": "予測や説明に使う入力側の変数",
+  "note": "モデルの入力になる"
+ },
+ {
+  "id": "DSC-T128",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "目的変数",
+  "definition": "予測したい対象の変数",
+  "note": "教師あり学習ではラベルに当たる"
+ },
+ {
+  "id": "DSC-T129",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "学習データ",
+  "definition": "モデルの学習に使うデータ",
+  "note": "評価はこれと分けたデータで行う"
+ },
+ {
+  "id": "DSC-T130",
+  "mode": "datascience",
+  "scopeId": "DSC-07",
+  "term": "テストデータ",
+  "definition": "学習に使わず最終評価にのみ使うデータ",
+  "note": "評価の公平さを保つために分離する"
+ },
+ {
+  "id": "DSC-T131",
+  "mode": "datascience",
+  "scopeId": "DSC-09",
+  "term": "感情分析",
+  "definition": "文章が肯定的か否定的かなどを判定する自然言語処理の応用",
+  "note": "口コミ分析などに使われる"
+ },
+ {
+  "id": "DSC-T132",
+  "mode": "datascience",
+  "scopeId": "DSC-10",
+  "term": "埋め込み",
+  "definition": "単語や文を意味の近さを反映した数値ベクトルで表すこと",
+  "note": "類似検索の土台になる表現"
+ },
+ {
+  "id": "DSC-T133",
+  "mode": "datascience",
+  "scopeId": "DSC-04",
+  "term": "データ確認",
+  "definition": "分析の前に、データの件数・項目・値の範囲・欠損の有無を点検する作業",
+  "note": "この工程を省くと、前提の誤りに気づかないまま分析が進む"
+ },
+ {
+  "id": "DSC-T134",
+  "mode": "datascience",
+  "scopeId": "DSC-04",
+  "term": "要約統計量",
+  "definition": "分布の特徴を代表値やばらつきで要約した数値の総称",
+  "note": "データ理解の第一歩として項目ごとに確認する"
+ },
+ {
+  "id": "DSC-T135",
+  "mode": "datascience",
+  "scopeId": "DSC-04",
+  "term": "クロス集計",
+  "definition": "2つの項目の組み合わせで件数や合計を集計する方法",
+  "note": "層別の偏りの発見に使う基本操作"
+ },
+ {
+  "id": "DSC-T136",
+  "mode": "datascience",
+  "scopeId": "DSC-04",
+  "term": "欠損率",
+  "definition": "項目ごとに欠損している値の割合",
+  "note": "欠損の集中する期間や層の発見に役立つ"
+ }
+]

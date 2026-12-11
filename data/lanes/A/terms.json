@@ -1,0 +1,1458 @@
+[
+ {
+  "id": "FND-L01-T01",
+  "mode": "foundation",
+  "scopeId": "FND-01",
+  "term": "ビジネスマインド",
+  "definition": "目的やゴールの設定がないままデータを分析しても意味合いが出ないことを理解し、依頼元の意図を確認してから進める姿勢",
+  "note": "公式模擬問題で問われる基盤の行動規範"
+ },
+ {
+  "id": "FND-L01-T02",
+  "mode": "foundation",
+  "scopeId": "FND-01",
+  "term": "データ・AI倫理",
+  "definition": "データやAIの利用が人や社会に与える影響について、公平性や説明責任などの観点で適切さを判断する考え方",
+  "note": "合法性とは別の層で点検する"
+ },
+ {
+  "id": "FND-L01-T03",
+  "mode": "foundation",
+  "scopeId": "FND-01",
+  "term": "コンプライアンス",
+  "definition": "法令、契約、社内規程を守って業務を進めること",
+  "note": "技術的に可能であることとは別の判断"
+ },
+ {
+  "id": "FND-L01-T04",
+  "mode": "foundation",
+  "scopeId": "FND-01",
+  "term": "ELSI",
+  "definition": "倫理的・法的・社会的課題の略称。技術の利活用に伴う課題を総称する",
+  "note": "モデルカリキュラム側でも扱われる"
+ },
+ {
+  "id": "FND-L01-T05",
+  "mode": "foundation",
+  "scopeId": "FND-01",
+  "term": "個人情報",
+  "definition": "生存する個人に関する情報で、特定の個人を識別できるもの",
+  "note": "個人情報保護法の対象"
+ },
+ {
+  "id": "FND-L01-T06",
+  "mode": "foundation",
+  "scopeId": "FND-01",
+  "term": "データバイアス",
+  "definition": "データの偏りによって、分析やAIの結果が特定の集団に不利になる状態",
+  "note": "出所と偏りの点検が予防になる"
+ },
+ {
+  "id": "FND-L01-T07",
+  "mode": "foundation",
+  "scopeId": "FND-01",
+  "term": "アルゴリズムバイアス",
+  "definition": "モデルや処理の仕組みを通じて、偏った結果が再生産される状態",
+  "note": "意図の有無にかかわらず生じうる"
+ },
+ {
+  "id": "FND-L01-T08",
+  "mode": "foundation",
+  "scopeId": "FND-01",
+  "term": "公平性",
+  "definition": "特定の集団が不当に不利な扱いを受けないようにするAI社会原則の要素",
+  "note": "結果の分布で点検する"
+ },
+ {
+  "id": "FND-L01-T09",
+  "mode": "foundation",
+  "scopeId": "FND-01",
+  "term": "説明責任",
+  "definition": "判断の根拠や過程を、関係者に対して説明できる状態を保つ責任",
+  "note": "記録の保持が前提になる"
+ },
+ {
+  "id": "FND-L01-T10",
+  "mode": "foundation",
+  "scopeId": "FND-01",
+  "term": "透明性",
+  "definition": "判断の仕組みや前提が、関係者に分かる形で示されていること",
+  "note": "説明責任と対で扱われる"
+ },
+ {
+  "id": "FND-L01-T11",
+  "mode": "foundation",
+  "scopeId": "FND-01",
+  "term": "目的外利用",
+  "definition": "取得時に定めた利用目的の範囲を超えて個人情報等を使うこと",
+  "note": "契約や許諾の確認なしに行わない"
+ },
+ {
+  "id": "FND-L02-T01",
+  "mode": "foundation",
+  "scopeId": "FND-02",
+  "term": "MECE",
+  "definition": "漏れなく重なりなくという分解の条件。Mutually Exclusive and Collectively Exhaustiveの略",
+  "note": "細かさ自体は条件に含まれない"
+ },
+ {
+  "id": "FND-L02-T02",
+  "mode": "foundation",
+  "scopeId": "FND-02",
+  "term": "構造化能力",
+  "definition": "要素を階層に並べ、全体と部分、原因と結果の関係を整理する力",
+  "note": "同じ階層には同じ抽象度を置く"
+ },
+ {
+  "id": "FND-L02-T03",
+  "mode": "foundation",
+  "scopeId": "FND-02",
+  "term": "言語化能力",
+  "definition": "要素や考えを、他者と解釈がずれない定義文で表す力",
+  "note": "何を含み何を含まないかを示す"
+ },
+ {
+  "id": "FND-L02-T04",
+  "mode": "foundation",
+  "scopeId": "FND-02",
+  "term": "階層化",
+  "definition": "要素を抽象度に応じて層に分けて並べること",
+  "note": "階層が混ざると集計が崩れる"
+ },
+ {
+  "id": "FND-L02-T05",
+  "mode": "foundation",
+  "scopeId": "FND-02",
+  "term": "切り口",
+  "definition": "全体を分ける際の基準となる観点",
+  "note": "1つの階層では1つの切り口を使う"
+ },
+ {
+  "id": "FND-L02-T06",
+  "mode": "foundation",
+  "scopeId": "FND-02",
+  "term": "定義文",
+  "definition": "要素の範囲を示す文。含む条件と含まない条件を記す",
+  "note": "集計の解釈のずれを防ぐ"
+ },
+ {
+  "id": "FND-L02-T07",
+  "mode": "foundation",
+  "scopeId": "FND-02",
+  "term": "演繹的分解",
+  "definition": "上位概念から論理的に要素を割り出していく分解の進め方",
+  "note": "漏れの防止に有効"
+ },
+ {
+  "id": "FND-L02-T08",
+  "mode": "foundation",
+  "scopeId": "FND-02",
+  "term": "二重計上",
+  "definition": "重なりのある分解で、同じ対象を複数回数えてしまうこと",
+  "note": "重なりのある切り分けが原因"
+ },
+ {
+  "id": "FND-L02-T09",
+  "mode": "foundation",
+  "scopeId": "FND-02",
+  "term": "フレームワーク",
+  "definition": "思考や分解の枠組みとして使われる、要素の型の集まり",
+  "note": "使う目的に合うかを点検する"
+ },
+ {
+  "id": "FND-L02-T10",
+  "mode": "foundation",
+  "scopeId": "FND-02",
+  "term": "粒度",
+  "definition": "分解の細かさの度合い",
+  "note": "目的に対して適切な細かさが要る"
+ },
+ {
+  "id": "FND-L03-T01",
+  "mode": "foundation",
+  "scopeId": "FND-03",
+  "term": "KPI",
+  "definition": "重要業績評価指標。目標への進捗を測るために定める指標",
+  "note": "課題との因果を説明できることが条件"
+ },
+ {
+  "id": "FND-L03-T02",
+  "mode": "foundation",
+  "scopeId": "FND-03",
+  "term": "課題の定義",
+  "definition": "解くべき問題を言葉と数値で固定する作業",
+  "note": "分析の前に行う"
+ },
+ {
+  "id": "FND-L03-T03",
+  "mode": "foundation",
+  "scopeId": "FND-03",
+  "term": "先行指標",
+  "definition": "結果に先立って変化し、途中で介入の判断に使える指標",
+  "note": "遅れの早期検知に使う"
+ },
+ {
+  "id": "FND-L03-T04",
+  "mode": "foundation",
+  "scopeId": "FND-03",
+  "term": "遅行指標",
+  "definition": "結果として現れ、判明した時点では打ち手が遅れがちな指標",
+  "note": "売上や利益が典型例"
+ },
+ {
+  "id": "FND-L03-T05",
+  "mode": "foundation",
+  "scopeId": "FND-03",
+  "term": "KGI",
+  "definition": "最終的に達成したい状態を示す目標指標",
+  "note": "KPIはその達成に向けた進捗指標"
+ },
+ {
+  "id": "FND-L03-T06",
+  "mode": "foundation",
+  "scopeId": "FND-03",
+  "term": "指標のゲーミング",
+  "definition": "目標化された数値だけを満たすための、目的から外れた行動",
+  "note": "対になる品質指標で抑える"
+ },
+ {
+  "id": "FND-L03-T07",
+  "mode": "foundation",
+  "scopeId": "FND-03",
+  "term": "定義文（指標）",
+  "definition": "指標の分子と分母、対象期間、除外条件までを含む定義",
+  "note": "部門間の解釈のずれを防ぐ"
+ },
+ {
+  "id": "FND-L03-T08",
+  "mode": "foundation",
+  "scopeId": "FND-03",
+  "term": "結果指標",
+  "definition": "活動の結果として得られる値を示す指標",
+  "note": "先行指標と対で置く"
+ },
+ {
+  "id": "FND-L03-T09",
+  "mode": "foundation",
+  "scopeId": "FND-03",
+  "term": "行動指標",
+  "definition": "現場の行動の量や実施状況を示す指標",
+  "note": "改善の打ち手に直結する"
+ },
+ {
+  "id": "FND-L03-T10",
+  "mode": "foundation",
+  "scopeId": "FND-03",
+  "term": "因果関係（指標）",
+  "definition": "指標の変化が課題の改善につながるという説明可能な関係",
+  "note": "KPI選定の根拠になる"
+ },
+ {
+  "id": "FND-L04-T01",
+  "mode": "foundation",
+  "scopeId": "FND-04",
+  "term": "生成AI",
+  "definition": "文章や画像などのコンテンツを生成するAIの総称",
+  "note": "出力には誤りが含まれうる前提で使う"
+ },
+ {
+  "id": "FND-L04-T02",
+  "mode": "foundation",
+  "scopeId": "FND-04",
+  "term": "アプローチ設計",
+  "definition": "課題に対して、どの手段をどの順序で使うかを決める作業",
+  "note": "生成AI活用はその一部"
+ },
+ {
+  "id": "FND-L04-T03",
+  "mode": "foundation",
+  "scopeId": "FND-04",
+  "term": "ハルシネーション",
+  "definition": "生成AIが事実と異なる内容をもっともらしく生成する現象",
+  "note": "数値や固有名詞の照合で対処する"
+ },
+ {
+  "id": "FND-L04-T04",
+  "mode": "foundation",
+  "scopeId": "FND-04",
+  "term": "プロンプト",
+  "definition": "生成AIへの指示文。目的、対象、形式、制約条件を含めて書く",
+  "note": "具体化は検証の代替にならない"
+ },
+ {
+  "id": "FND-L04-T05",
+  "mode": "foundation",
+  "scopeId": "FND-04",
+  "term": "出力検証",
+  "definition": "生成AIの出力を一次情報と照合し、採用可否を判断する工程",
+  "note": "設計段階で組み込む"
+ },
+ {
+  "id": "FND-L04-T06",
+  "mode": "foundation",
+  "scopeId": "FND-04",
+  "term": "一次情報",
+  "definition": "公式資料や原典など、情報の発生源に近い情報",
+  "note": "検証の照合先になる"
+ },
+ {
+  "id": "FND-L04-T07",
+  "mode": "foundation",
+  "scopeId": "FND-04",
+  "term": "一次分類",
+  "definition": "下書きや振り分けなど、後段で検出可能な形で行う生成AIの利用",
+  "note": "誤りの影響が限定的な作業"
+ },
+ {
+  "id": "FND-L04-T08",
+  "mode": "foundation",
+  "scopeId": "FND-04",
+  "term": "入力制限",
+  "definition": "機密情報や個人情報など、生成AIに入力してよい範囲の制限",
+  "note": "利用条件と規程で先に確認する"
+ },
+ {
+  "id": "FND-L04-T09",
+  "mode": "foundation",
+  "scopeId": "FND-04",
+  "term": "人間による確認",
+  "definition": "判断を伴う箇所で、人が根拠を確認してから採用する手順",
+  "note": "最終判断の責任は人が負う"
+ },
+ {
+  "id": "FND-L04-T10",
+  "mode": "foundation",
+  "scopeId": "FND-04",
+  "term": "下書き作成",
+  "definition": "生成AIに文章のたたき台を作らせる利用法",
+  "note": "後段の確認工程とセットで使う"
+ },
+ {
+  "id": "FND-L05-T01",
+  "mode": "foundation",
+  "scopeId": "FND-05",
+  "term": "統計情報への正しい理解",
+  "definition": "出所、対象、時点、定義を確認し、誇張表現に惑わされずに統計を読む姿勢",
+  "note": "モデルカリキュラムでも挙げられる"
+ },
+ {
+  "id": "FND-L05-T02",
+  "mode": "foundation",
+  "scopeId": "FND-05",
+  "term": "母集団",
+  "definition": "知りたい対象全体の集まり",
+  "note": "標本とのずれを確認する"
+ },
+ {
+  "id": "FND-L05-T03",
+  "mode": "foundation",
+  "scopeId": "FND-05",
+  "term": "標本",
+  "definition": "母集団から実際に調べた部分の集まり",
+  "note": "偏りがあると一般化できない"
+ },
+ {
+  "id": "FND-L05-T04",
+  "mode": "foundation",
+  "scopeId": "FND-05",
+  "term": "代表値",
+  "definition": "分布の中心的な傾向を1つの数で表した値。平均値、中央値、最頻値など",
+  "note": "分布とセットで見る"
+ },
+ {
+  "id": "FND-L05-T05",
+  "mode": "foundation",
+  "scopeId": "FND-05",
+  "term": "平均値",
+  "definition": "値の合計を件数で割った代表値",
+  "note": "外れ値に引かれる性質がある"
+ },
+ {
+  "id": "FND-L05-T06",
+  "mode": "foundation",
+  "scopeId": "FND-05",
+  "term": "中央値",
+  "definition": "値を順に並べたとき中央に位置する代表値",
+  "note": "偏った分布で実態に近い場合がある"
+ },
+ {
+  "id": "FND-L05-T07",
+  "mode": "foundation",
+  "scopeId": "FND-05",
+  "term": "洞察",
+  "definition": "数値の変化を業務の文脈に置き直し、行動や仮説に変換した理解",
+  "note": "数値の読み上げとは異なる"
+ },
+ {
+  "id": "FND-L05-T08",
+  "mode": "foundation",
+  "scopeId": "FND-05",
+  "term": "ビジネス観点での理解",
+  "definition": "統計を業務の判断に結びつけて理解すること",
+  "note": "意味合いの抽出と対になる"
+ },
+ {
+  "id": "FND-L05-T09",
+  "mode": "foundation",
+  "scopeId": "FND-05",
+  "term": "誇張表現",
+  "definition": "分母の省略や基準時点の選択などで、印象を実際より大きく見せる表現",
+  "note": "割合と絶対数を併記して点検する"
+ },
+ {
+  "id": "FND-L05-T10",
+  "mode": "foundation",
+  "scopeId": "FND-05",
+  "term": "意味合いの抽出",
+  "definition": "数値から、判断に使える意味を取り出す作業",
+  "note": "事実と解釈を分けて述べる"
+ },
+ {
+  "id": "FND-L06-T01",
+  "mode": "foundation",
+  "scopeId": "FND-06",
+  "term": "俯瞰",
+  "definition": "対象全体を一段上から眺め、部分と全体の関係を捉える視点",
+  "note": "細部との往復が前提"
+ },
+ {
+  "id": "FND-L06-T02",
+  "mode": "foundation",
+  "scopeId": "FND-06",
+  "term": "メタ思考",
+  "definition": "自分の思考の進め方そのものを対象化して点検する姿勢",
+  "note": "前提の列挙が実務の形"
+ },
+ {
+  "id": "FND-L06-T03",
+  "mode": "foundation",
+  "scopeId": "FND-06",
+  "term": "前提の点検",
+  "definition": "分析が置かれた仮定を列挙し、妥当性を確認する作業",
+  "note": "影響の大きい前提から行う"
+ },
+ {
+  "id": "FND-L06-T04",
+  "mode": "foundation",
+  "scopeId": "FND-06",
+  "term": "代替仮説",
+  "definition": "同じ結果を説明できる別の解釈のこと",
+  "note": "施策効果の早合点を防ぐ"
+ },
+ {
+  "id": "FND-L06-T05",
+  "mode": "foundation",
+  "scopeId": "FND-06",
+  "term": "確証バイアス",
+  "definition": "自分の仮説に合う情報だけを集めてしまう傾向",
+  "note": "点検対象として扱う"
+ },
+ {
+  "id": "FND-L06-T06",
+  "mode": "foundation",
+  "scopeId": "FND-06",
+  "term": "データ理解・検証",
+  "definition": "データの前提や欠けた視点を含めて、分析の妥当性を確認する範囲",
+  "note": "基盤のサブカテゴリ"
+ },
+ {
+  "id": "FND-L06-T07",
+  "mode": "foundation",
+  "scopeId": "FND-06",
+  "term": "欠けた視点",
+  "definition": "集計に含まれていない対象、期間、経路など、結論から漏れる要素",
+  "note": "データに現れない対象ほど漏れやすい"
+ },
+ {
+  "id": "FND-L06-T08",
+  "mode": "foundation",
+  "scopeId": "FND-06",
+  "term": "裏取り",
+  "definition": "前提や解釈を、別の情報源や方法で確かめること",
+  "note": "結論の前に行う"
+ },
+ {
+  "id": "FND-L06-T09",
+  "mode": "foundation",
+  "scopeId": "FND-06",
+  "term": "季節要因",
+  "definition": "時期によって繰り返し現れる、結果に影響する要因",
+  "note": "代替仮説の候補になる"
+ },
+ {
+  "id": "FND-L06-T10",
+  "mode": "foundation",
+  "scopeId": "FND-06",
+  "term": "測定定義の変更",
+  "definition": "途中で指標の測り方が変わること",
+  "note": "時系列の比較を誤らせる原因"
+ },
+ {
+  "id": "FND-L07-T01",
+  "mode": "foundation",
+  "scopeId": "FND-07",
+  "term": "データ可視化",
+  "definition": "データの関係や傾向を、図を用いて読み取れる形にすること",
+  "note": "基盤では方向性定義が範囲"
+ },
+ {
+  "id": "FND-L07-T02",
+  "mode": "foundation",
+  "scopeId": "FND-07",
+  "term": "方向性定義",
+  "definition": "作図の前に、誰に何を読み取ってもらうかを決める工程",
+  "note": "作図後の説明ではない"
+ },
+ {
+  "id": "FND-L07-T03",
+  "mode": "foundation",
+  "scopeId": "FND-07",
+  "term": "比較（方向性）",
+  "definition": "対象同士の差を読み取らせる方向性",
+  "note": "棒グラフが代表的な形"
+ },
+ {
+  "id": "FND-L07-T04",
+  "mode": "foundation",
+  "scopeId": "FND-07",
+  "term": "推移（方向性）",
+  "definition": "時間による変化を読み取らせる方向性",
+  "note": "折れ線グラフが代表的な形"
+ },
+ {
+  "id": "FND-L07-T05",
+  "mode": "foundation",
+  "scopeId": "FND-07",
+  "term": "分布（方向性）",
+  "definition": "値のばらつきや偏りを読み取らせる方向性",
+  "note": "ヒストグラムや箱ひげ図を使う"
+ },
+ {
+  "id": "FND-L07-T06",
+  "mode": "foundation",
+  "scopeId": "FND-07",
+  "term": "構成（方向性）",
+  "definition": "全体に占める割合を読み取らせる方向性",
+  "note": "部分と全体の関係を示す"
+ },
+ {
+  "id": "FND-L07-T07",
+  "mode": "foundation",
+  "scopeId": "FND-07",
+  "term": "読み手",
+  "definition": "可視化された情報を受け取り、判断に使う人",
+  "note": "方向性は読み手の判断から逆算する"
+ },
+ {
+  "id": "FND-L07-T08",
+  "mode": "foundation",
+  "scopeId": "FND-07",
+  "term": "軸の操作",
+  "definition": "軸の範囲や目盛りを変えて印象を歪める表現上の問題",
+  "note": "実態以上の強調を避ける"
+ },
+ {
+  "id": "FND-L07-T09",
+  "mode": "foundation",
+  "scopeId": "FND-07",
+  "term": "ヒストグラム",
+  "definition": "区間ごとの度数を示し、分布の形を見る図",
+  "note": "分布の方向性で使う"
+ },
+ {
+  "id": "FND-L07-T10",
+  "mode": "foundation",
+  "scopeId": "FND-07",
+  "term": "箱ひげ図",
+  "definition": "中央値や四分位範囲で分布を示す図",
+  "note": "外れ値の把握にも使う"
+ },
+ {
+  "id": "FND-L08-T01",
+  "mode": "foundation",
+  "scopeId": "FND-08",
+  "term": "ITセキュリティ",
+  "definition": "情報資産を攻撃や事故から守るための技術と運用の総称",
+  "note": "機密性、完全性、可用性を保つ"
+ },
+ {
+  "id": "FND-L08-T02",
+  "mode": "foundation",
+  "scopeId": "FND-08",
+  "term": "機密性",
+  "definition": "許可された者だけが情報にアクセスできる状態",
+  "note": "3要素の1つ"
+ },
+ {
+  "id": "FND-L08-T03",
+  "mode": "foundation",
+  "scopeId": "FND-08",
+  "term": "完全性",
+  "definition": "情報が改ざんや破壊を受けず、正しい状態に保たれること",
+  "note": "3要素の1つ"
+ },
+ {
+  "id": "FND-L08-T04",
+  "mode": "foundation",
+  "scopeId": "FND-08",
+  "term": "可用性",
+  "definition": "必要なときに情報やサービスが使える状態",
+  "note": "3要素の1つ"
+ },
+ {
+  "id": "FND-L08-T05",
+  "mode": "foundation",
+  "scopeId": "FND-08",
+  "term": "標的型攻撃",
+  "definition": "特定の組織を狙い、メールなどを入口に侵入する攻撃",
+  "note": "訓練と手順による防御が要る"
+ },
+ {
+  "id": "FND-L08-T06",
+  "mode": "foundation",
+  "scopeId": "FND-08",
+  "term": "フィッシング",
+  "definition": "正規のサービスを装い、認証情報などを入力させる手口",
+  "note": "送信元確認の手順で対処する"
+ },
+ {
+  "id": "FND-L08-T07",
+  "mode": "foundation",
+  "scopeId": "FND-08",
+  "term": "マルウェア",
+  "definition": "不正な動作を行うソフトウェアの総称",
+  "note": "添付ファイルや更新に見せかけて侵入する"
+ },
+ {
+  "id": "FND-L08-T08",
+  "mode": "foundation",
+  "scopeId": "FND-08",
+  "term": "脆弱性",
+  "definition": "ソフトウェアや仕組みの弱点で、攻撃に利用されうるもの",
+  "note": "更新の適用で修正する"
+ },
+ {
+  "id": "FND-L08-T09",
+  "mode": "foundation",
+  "scopeId": "FND-08",
+  "term": "多要素認証",
+  "definition": "知識、所持、生体など複数の要素で本人確認を行う方式",
+  "note": "認証情報の漏えいへの備えになる"
+ },
+ {
+  "id": "FND-L08-T10",
+  "mode": "foundation",
+  "scopeId": "FND-08",
+  "term": "アクセス権の最小化",
+  "definition": "業務に必要な範囲だけにアクセス権を与える考え方",
+  "note": "被害範囲の限定につながる"
+ },
+ {
+  "id": "FND-L08-T11",
+  "mode": "foundation",
+  "scopeId": "FND-08",
+  "term": "インシデント",
+  "definition": "セキュリティ上の事件や事故のこと",
+  "note": "報告と初動の手順を事前に定める"
+ },
+ {
+  "id": "VAL-L01-T01",
+  "mode": "value",
+  "scopeId": "VAL-01",
+  "term": "技術・社会潮流の洞察",
+  "definition": "技術と社会の変化を読み取り、事業への影響を見通すこと",
+  "note": "流行と構造変化を区別する"
+ },
+ {
+  "id": "VAL-L01-T02",
+  "mode": "value",
+  "scopeId": "VAL-01",
+  "term": "構造的因果の理解",
+  "definition": "変化を要因同士の因果の連鎖として捉える理解",
+  "note": "起点と結果を区別する"
+ },
+ {
+  "id": "VAL-L01-T03",
+  "mode": "value",
+  "scopeId": "VAL-01",
+  "term": "変化のストーリー化",
+  "definition": "因果の連鎖を、過去から将来へつながる物語として言語化すること",
+  "note": "各段階に根拠を対応づける"
+ },
+ {
+  "id": "VAL-L01-T04",
+  "mode": "value",
+  "scopeId": "VAL-01",
+  "term": "トレンド",
+  "definition": "一定期間に広がる傾向や流行のこと",
+  "note": "構造変化と同義ではない"
+ },
+ {
+  "id": "VAL-L01-T05",
+  "mode": "value",
+  "scopeId": "VAL-01",
+  "term": "因果の連鎖",
+  "definition": "ある変化が次の変化を生むつながりの連なり",
+  "note": "時間差を伴う場合がある"
+ },
+ {
+  "id": "VAL-L01-T06",
+  "mode": "value",
+  "scopeId": "VAL-01",
+  "term": "コスト構造",
+  "definition": "事業や活動にかかる費用の成り立ち",
+  "note": "土台の変化の手がかりになる"
+ },
+ {
+  "id": "VAL-L01-T07",
+  "mode": "value",
+  "scopeId": "VAL-01",
+  "term": "一過性の流行",
+  "definition": "土台の変化を伴わず、短期間で収束する話題の広がり",
+  "note": "構造変化との区別の対象"
+ },
+ {
+  "id": "VAL-L01-T08",
+  "mode": "value",
+  "scopeId": "VAL-01",
+  "term": "価値の移動",
+  "definition": "変化に伴い、価値が生まれる場所が移っていくこと",
+  "note": "企画の狙い所を決める材料"
+ },
+ {
+  "id": "VAL-L01-T09",
+  "mode": "value",
+  "scopeId": "VAL-01",
+  "term": "起点要因",
+  "definition": "連鎖の出発点となる変化",
+  "note": "増幅される結果と区別する"
+ },
+ {
+  "id": "VAL-L01-T10",
+  "mode": "value",
+  "scopeId": "VAL-01",
+  "term": "将来シナリオ",
+  "definition": "将来に起こりうる複数の状態の描き方",
+  "note": "断定ではなく前提として使う"
+ },
+ {
+  "id": "VAL-L02-T01",
+  "mode": "value",
+  "scopeId": "VAL-02",
+  "term": "課題の再定義",
+  "definition": "課題設定の前提を見直し、解くべき問題を記述し直すこと",
+  "note": "要望の言い換えではない"
+ },
+ {
+  "id": "VAL-L02-T02",
+  "mode": "value",
+  "scopeId": "VAL-02",
+  "term": "未充足ニーズの洞察",
+  "definition": "言葉にされた要望の奥にある、満たされていない状態を見抜くこと",
+  "note": "行動の観察が材料になる"
+ },
+ {
+  "id": "VAL-L02-T03",
+  "mode": "value",
+  "scopeId": "VAL-02",
+  "term": "構造転換",
+  "definition": "技術や制度、行動様式の変化で、課題の前提自体が入れ替わること",
+  "note": "再定義の契機になる"
+ },
+ {
+  "id": "VAL-L02-T04",
+  "mode": "value",
+  "scopeId": "VAL-02",
+  "term": "顕在ニーズ",
+  "definition": "対象者が自覚し、言葉にできているニーズ",
+  "note": "要望の形で現れる"
+ },
+ {
+  "id": "VAL-L02-T05",
+  "mode": "value",
+  "scopeId": "VAL-02",
+  "term": "要望",
+  "definition": "対象者が解決手段の形で提示する希望",
+  "note": "ニーズそのものとは区別する"
+ },
+ {
+  "id": "VAL-L02-T06",
+  "mode": "value",
+  "scopeId": "VAL-02",
+  "term": "前提の列挙",
+  "definition": "現行の課題設定が依拠する仮定を並べ出す作業",
+  "note": "再定義の手順の起点"
+ },
+ {
+  "id": "VAL-L02-T07",
+  "mode": "value",
+  "scopeId": "VAL-02",
+  "term": "観察",
+  "definition": "対象者の実際の行動や場面を直接見ること",
+  "note": "要望との突き合わせに使う"
+ },
+ {
+  "id": "VAL-L02-T08",
+  "mode": "value",
+  "scopeId": "VAL-02",
+  "term": "課題設定",
+  "definition": "解くべき問題を定めること",
+  "note": "価値創造の上流工程"
+ },
+ {
+  "id": "VAL-L02-T09",
+  "mode": "value",
+  "scopeId": "VAL-02",
+  "term": "合意形成",
+  "definition": "再定義した課題を関係者の間で共有し、認め合うこと",
+  "note": "言語化が前提になる"
+ },
+ {
+  "id": "VAL-L02-T10",
+  "mode": "value",
+  "scopeId": "VAL-02",
+  "term": "手段の固定化",
+  "definition": "特定の解決手段を前提にしてしまい、課題の捉え方が狭まる状態",
+  "note": "未充足ニーズの洞察で解く"
+ },
+ {
+  "id": "VAL-L03-T01",
+  "mode": "value",
+  "scopeId": "VAL-03",
+  "term": "ビジネスアーキテクチャ設計",
+  "definition": "事業の構成要素とその関係を構造として描く設計",
+  "note": "収益の流れまで含める"
+ },
+ {
+  "id": "VAL-L03-T02",
+  "mode": "value",
+  "scopeId": "VAL-03",
+  "term": "価値ストーリー設計",
+  "definition": "誰にどんな価値が届き、対価がどう戻るかを物語として通す設計",
+  "note": "因果の飛躍を残さない"
+ },
+ {
+  "id": "VAL-L03-T03",
+  "mode": "value",
+  "scopeId": "VAL-03",
+  "term": "提供価値",
+  "definition": "顧客が受け取る価値のこと",
+  "note": "受け手を特定して言語化する"
+ },
+ {
+  "id": "VAL-L03-T04",
+  "mode": "value",
+  "scopeId": "VAL-03",
+  "term": "収益構造",
+  "definition": "価値の対価がどの経路で戻るかという事業の仕組み",
+  "note": "持続可能性の条件"
+ },
+ {
+  "id": "VAL-L03-T05",
+  "mode": "value",
+  "scopeId": "VAL-03",
+  "term": "構成要素",
+  "definition": "事業を成り立たせる顧客、活動、資源などの要素",
+  "note": "関係まで描いて設計になる"
+ },
+ {
+  "id": "VAL-L03-T06",
+  "mode": "value",
+  "scopeId": "VAL-03",
+  "term": "協力者",
+  "definition": "事業の一部を担う外部や他部門の主体",
+  "note": "構造の中に配置する"
+ },
+ {
+  "id": "VAL-L03-T07",
+  "mode": "value",
+  "scopeId": "VAL-03",
+  "term": "利用者と支払者のずれ",
+  "definition": "価値を受け取る主体と対価を払う主体が異なる状態",
+  "note": "成立条件として明示する"
+ },
+ {
+  "id": "VAL-L03-T08",
+  "mode": "value",
+  "scopeId": "VAL-03",
+  "term": "持続可能性（事業）",
+  "definition": "対価の循環により事業が続いていく性質",
+  "note": "価値だけでは担保されない"
+ },
+ {
+  "id": "VAL-L03-T09",
+  "mode": "value",
+  "scopeId": "VAL-03",
+  "term": "因果の飛躍",
+  "definition": "ストーリーの段階間に、説明できない飛びがある状態",
+  "note": "検証で見つける対象"
+ },
+ {
+  "id": "VAL-L03-T10",
+  "mode": "value",
+  "scopeId": "VAL-03",
+  "term": "顧客",
+  "definition": "提供価値の受け手として特定される主体",
+  "note": "設計の出発点"
+ },
+ {
+  "id": "VAL-L04-T01",
+  "mode": "value",
+  "scopeId": "VAL-04",
+  "term": "価値文脈統合",
+  "definition": "事業の価値が生まれる文脈を、システムやAIの設計に組み込むこと",
+  "note": "システム・AI設計の範囲"
+ },
+ {
+  "id": "VAL-L04-T02",
+  "mode": "value",
+  "scopeId": "VAL-04",
+  "term": "価値文脈",
+  "definition": "システムが使われる業務の流れ、利用者の状況、事業上の目的の総体",
+  "note": "設計の判断基準になる"
+ },
+ {
+  "id": "VAL-L04-T03",
+  "mode": "value",
+  "scopeId": "VAL-04",
+  "term": "利用場面",
+  "definition": "誰が、いつ、どの業務で、何を判断するために使うかという具体的な場面",
+  "note": "設計はここから始める"
+ },
+ {
+  "id": "VAL-L04-T04",
+  "mode": "value",
+  "scopeId": "VAL-04",
+  "term": "価値条件",
+  "definition": "その場面で価値が生まれるために必要な条件",
+  "note": "機能の優先順位を決める"
+ },
+ {
+  "id": "VAL-L04-T05",
+  "mode": "value",
+  "scopeId": "VAL-04",
+  "term": "機能要件",
+  "definition": "システムが備えるべき機能の要求",
+  "note": "文脈から逆算して定める"
+ },
+ {
+  "id": "VAL-L04-T06",
+  "mode": "value",
+  "scopeId": "VAL-04",
+  "term": "優先順位（機能）",
+  "definition": "価値条件への寄与に基づいて決める機能の実装順位",
+  "note": "開発の容易さでは決めない"
+ },
+ {
+  "id": "VAL-L04-T07",
+  "mode": "value",
+  "scopeId": "VAL-04",
+  "term": "判断材料の提供",
+  "definition": "AIの出力が、人の判断の材料として入る位置づけ",
+  "note": "精度と説明の要求が変わる"
+ },
+ {
+  "id": "VAL-L04-T08",
+  "mode": "value",
+  "scopeId": "VAL-04",
+  "term": "判断の代替",
+  "definition": "AIの出力が、人の判断そのものに置き換わる位置づけ",
+  "note": "誤り検出の設計が重要になる"
+ },
+ {
+  "id": "VAL-L04-T09",
+  "mode": "value",
+  "scopeId": "VAL-04",
+  "term": "代替手順",
+  "definition": "AIやシステムが使えない場合に業務を止めないための進め方",
+  "note": "設計に含める要素"
+ },
+ {
+  "id": "VAL-L04-T10",
+  "mode": "value",
+  "scopeId": "VAL-04",
+  "term": "誤りの検出可能性",
+  "definition": "利用者がAIの誤りに気づける形になっているかどうか",
+  "note": "根拠の提示が手段になる"
+ },
+ {
+  "id": "VAL-L05-T01",
+  "mode": "value",
+  "scopeId": "VAL-05",
+  "term": "倫理・リスク設計",
+  "definition": "AI活用のリスクを設計段階で識別し、対応を組み込むこと",
+  "note": "運用開始後に行うものではない"
+ },
+ {
+  "id": "VAL-L05-T02",
+  "mode": "value",
+  "scopeId": "VAL-05",
+  "term": "適応的ガバナンス構築",
+  "definition": "変化に応じて基準や手順を見直せる仕組みを内蔵させたガバナンスの構築",
+  "note": "見直しの周期と責任者を定める"
+ },
+ {
+  "id": "VAL-L05-T03",
+  "mode": "value",
+  "scopeId": "VAL-05",
+  "term": "AIガバナンス",
+  "definition": "AIの利用に関する方針、基準、手順とその運用の総称",
+  "note": "設計と運用の両面を持つ"
+ },
+ {
+  "id": "VAL-L05-T04",
+  "mode": "value",
+  "scopeId": "VAL-05",
+  "term": "リスク項目",
+  "definition": "起こりうる望ましくない事態の項目。偏り、説明責任、漏えい、誤用など",
+  "note": "設計フェーズで列挙する"
+ },
+ {
+  "id": "VAL-L05-T05",
+  "mode": "value",
+  "scopeId": "VAL-05",
+  "term": "多層防御",
+  "definition": "対策を設計、運用、監視など複数の層で重ねる考え方",
+  "note": "公式模擬問題の観点"
+ },
+ {
+  "id": "VAL-L05-T06",
+  "mode": "value",
+  "scopeId": "VAL-05",
+  "term": "説明責任（ガバナンス）",
+  "definition": "AIの判断に関わる根拠や過程を説明できる状態を保つこと",
+  "note": "記録の保持が前提"
+ },
+ {
+  "id": "VAL-L05-T07",
+  "mode": "value",
+  "scopeId": "VAL-05",
+  "term": "目的外利用（ガバナンス）",
+  "definition": "当初の想定範囲を超えてAIやデータを用いること",
+  "note": "利用拡大時に見直す対象"
+ },
+ {
+  "id": "VAL-L05-T08",
+  "mode": "value",
+  "scopeId": "VAL-05",
+  "term": "見直し周期",
+  "definition": "基準や手順の妥当性を定期的に確認する間隔",
+  "note": "適応的ガバナンスの要素"
+ },
+ {
+  "id": "VAL-L05-T09",
+  "mode": "value",
+  "scopeId": "VAL-05",
+  "term": "品質リスク",
+  "definition": "AIの出力の誤りや性能低下が業務に影響するリスク",
+  "note": "監視で扱う"
+ },
+ {
+  "id": "VAL-L05-T10",
+  "mode": "value",
+  "scopeId": "VAL-05",
+  "term": "プライバシーリスク",
+  "definition": "個人情報の漏えいや不適切な取り扱いが起きるリスク",
+  "note": "多層防御の対象"
+ },
+ {
+  "id": "VAL-L06-T01",
+  "mode": "value",
+  "scopeId": "VAL-06",
+  "term": "協働基盤設計",
+  "definition": "価値創造を担う組織と人の協働の仕組みを設計すること",
+  "note": "組織・人・PJ設計の範囲"
+ },
+ {
+  "id": "VAL-L06-T02",
+  "mode": "value",
+  "scopeId": "VAL-06",
+  "term": "役割分担",
+  "definition": "各立場が担う責任の範囲の割り当て",
+  "note": "判断の責任者を明示する"
+ },
+ {
+  "id": "VAL-L06-T03",
+  "mode": "value",
+  "scopeId": "VAL-06",
+  "term": "意思決定",
+  "definition": "判断を下し、進め方を確定させること",
+  "note": "経路と必要情報を定める"
+ },
+ {
+  "id": "VAL-L06-T04",
+  "mode": "value",
+  "scopeId": "VAL-06",
+  "term": "情報流通",
+  "definition": "進捗、課題、データの所在などの情報が届く仕組み",
+  "note": "滞留点を作らない"
+ },
+ {
+  "id": "VAL-L06-T05",
+  "mode": "value",
+  "scopeId": "VAL-06",
+  "term": "属人化",
+  "definition": "特定の人だけが知識や判断を担い、他者が代替できない状態",
+  "note": "判断遅延の原因"
+ },
+ {
+  "id": "VAL-L06-T06",
+  "mode": "value",
+  "scopeId": "VAL-06",
+  "term": "調整の場",
+  "definition": "立場間の利害が対立した場合に扱うための仕組みとしての場",
+  "note": "個人の調整力に頼らない"
+ },
+ {
+  "id": "VAL-L06-T07",
+  "mode": "value",
+  "scopeId": "VAL-06",
+  "term": "判断の責任者",
+  "definition": "特定の判断について最終的に決める責任を持つ立場",
+  "note": "実行担当者と区別する"
+ },
+ {
+  "id": "VAL-L06-T08",
+  "mode": "value",
+  "scopeId": "VAL-06",
+  "term": "会議体",
+  "definition": "意思決定を行うために設けられた集まりの単位",
+  "note": "決める範囲を定める"
+ },
+ {
+  "id": "VAL-L06-T09",
+  "mode": "value",
+  "scopeId": "VAL-06",
+  "term": "権限",
+  "definition": "判断や実行を行うことができる範囲の取り決め",
+  "note": "役割と対で定める"
+ },
+ {
+  "id": "VAL-L06-T10",
+  "mode": "value",
+  "scopeId": "VAL-06",
+  "term": "プロジェクト設計",
+  "definition": "目的、体制、進め方を含むプロジェクト全体の設計",
+  "note": "協働基盤の一部"
+ },
+ {
+  "id": "VAL-L07-T01",
+  "mode": "value",
+  "scopeId": "VAL-07",
+  "term": "データ流通・調達",
+  "definition": "データを外部から得たり他者と共有したりする仕組みと手続き",
+  "note": "データ整備の範囲"
+ },
+ {
+  "id": "VAL-L07-T02",
+  "mode": "value",
+  "scopeId": "VAL-07",
+  "term": "利用契約",
+  "definition": "データの利用目的や条件を定める契約",
+  "note": "利用開始前に確認する"
+ },
+ {
+  "id": "VAL-L07-T03",
+  "mode": "value",
+  "scopeId": "VAL-07",
+  "term": "データ整備",
+  "definition": "活用に必要なデータを、条件と品質を含めて使える状態に整えること",
+  "note": "台帳管理を含む"
+ },
+ {
+  "id": "VAL-L07-T04",
+  "mode": "value",
+  "scopeId": "VAL-07",
+  "term": "提供条件",
+  "definition": "データ提供に際して定められる利用範囲や制限の条件",
+  "note": "二次利用の可否などを含む"
+ },
+ {
+  "id": "VAL-L07-T05",
+  "mode": "value",
+  "scopeId": "VAL-07",
+  "term": "二次利用",
+  "definition": "取得したデータを、当初の目的とは別の目的や形で使うこと",
+  "note": "契約で可否が決まる"
+ },
+ {
+  "id": "VAL-L07-T06",
+  "mode": "value",
+  "scopeId": "VAL-07",
+  "term": "第三者提供",
+  "definition": "取得したデータを、他の組織や個人へ渡すこと",
+  "note": "契約条件の確認対象"
+ },
+ {
+  "id": "VAL-L07-T07",
+  "mode": "value",
+  "scopeId": "VAL-07",
+  "term": "保管期間",
+  "definition": "データを保持してよい期間の取り決め",
+  "note": "削除条件と対で扱う"
+ },
+ {
+  "id": "VAL-L07-T08",
+  "mode": "value",
+  "scopeId": "VAL-07",
+  "term": "データ台帳",
+  "definition": "調達したデータの条件と出所を記録した管理表",
+  "note": "利用者が確認できる状態にする"
+ },
+ {
+  "id": "VAL-L07-T09",
+  "mode": "value",
+  "scopeId": "VAL-07",
+  "term": "定義変更の通知",
+  "definition": "データ項目の定義が変わる場合の、利用者への知らせ方",
+  "note": "継続利用の前提条件"
+ },
+ {
+  "id": "VAL-L07-T10",
+  "mode": "value",
+  "scopeId": "VAL-07",
+  "term": "集計値",
+  "definition": "個別レコードを集約した値",
+  "note": "成果物公開の形として使う場合がある"
+ },
+ {
+  "id": "VAL-L08-T01",
+  "mode": "value",
+  "scopeId": "VAL-08",
+  "term": "PoC",
+  "definition": "概念実証。新技術や仕組みの成立可能性を小さい範囲で確かめる取り組み",
+  "note": "本番導入とは区別する"
+ },
+ {
+  "id": "VAL-L08-T02",
+  "mode": "value",
+  "scopeId": "VAL-08",
+  "term": "PoC設計・実装",
+  "definition": "PoCの仮説、判定基準、範囲、期間を定めて実施すること",
+  "note": "開発・評価の範囲"
+ },
+ {
+  "id": "VAL-L08-T03",
+  "mode": "value",
+  "scopeId": "VAL-08",
+  "term": "仮説検証",
+  "definition": "成り立つかどうかを、観測可能な形で確かめること",
+  "note": "PoCの中心作業"
+ },
+ {
+  "id": "VAL-L08-T04",
+  "mode": "value",
+  "scopeId": "VAL-08",
+  "term": "判定基準",
+  "definition": "継続や中止の判断に使う、実施前に定める基準",
+  "note": "結果に合わせて作らない"
+ },
+ {
+  "id": "VAL-L08-T05",
+  "mode": "value",
+  "scopeId": "VAL-08",
+  "term": "検証範囲",
+  "definition": "PoCで対象とする範囲。検証に必要な最小限に絞る",
+  "note": "広げるほど速度が落ちる"
+ },
+ {
+  "id": "VAL-L08-T06",
+  "mode": "value",
+  "scopeId": "VAL-08",
+  "term": "概念実証",
+  "definition": "アイデアや技術が実際に機能しうることを示すこと",
+  "note": "価値の検証まで含める"
+ },
+ {
+  "id": "VAL-L08-T07",
+  "mode": "value",
+  "scopeId": "VAL-08",
+  "term": "終了条件",
+  "definition": "PoCを終える条件や時期の取り決め",
+  "note": "事前に合意する"
+ },
+ {
+  "id": "VAL-L08-T08",
+  "mode": "value",
+  "scopeId": "VAL-08",
+  "term": "方向転換",
+  "definition": "検証結果を受けて、進め方や狙いを変える判断",
+  "note": "中止と並ぶ選択肢"
+ },
+ {
+  "id": "VAL-L08-T09",
+  "mode": "value",
+  "scopeId": "VAL-08",
+  "term": "不確実性",
+  "definition": "結果が未知である度合い",
+  "note": "PoCで減らす対象"
+ },
+ {
+  "id": "VAL-L08-T10",
+  "mode": "value",
+  "scopeId": "VAL-08",
+  "term": "採用率",
+  "definition": "提示した下書きなどが、実際に使われた割合",
+  "note": "PoCの観察項目の例"
+ },
+ {
+  "id": "VAL-L09-T01",
+  "mode": "value",
+  "scopeId": "VAL-09",
+  "term": "ガバナンス実装",
+  "definition": "定めた基準や手順を、現場の業務手順、権限、記録の形に落とし込むこと",
+  "note": "定着と横展開の範囲"
+ },
+ {
+  "id": "VAL-L09-T02",
+  "mode": "value",
+  "scopeId": "VAL-09",
+  "term": "定着",
+  "definition": "仕組みや運用が、現場の日々の業務に組み込まれて続く状態",
+  "note": "形骸化の点検が要る"
+ },
+ {
+  "id": "VAL-L09-T03",
+  "mode": "value",
+  "scopeId": "VAL-09",
+  "term": "横展開",
+  "definition": "成功した取り組みを、他の領域へ広げること",
+  "note": "成功条件の確認が前提"
+ },
+ {
+  "id": "VAL-L09-T04",
+  "mode": "value",
+  "scopeId": "VAL-09",
+  "term": "運用定着",
+  "definition": "決めた運用が日常業務として回り続けること",
+  "note": "負担と効果のバランスが要る"
+ },
+ {
+  "id": "VAL-L09-T05",
+  "mode": "value",
+  "scopeId": "VAL-09",
+  "term": "展開条件",
+  "definition": "横展開先に備わっているべき前提条件",
+  "note": "不足する場合は先に整える"
+ },
+ {
+  "id": "VAL-L09-T06",
+  "mode": "value",
+  "scopeId": "VAL-09",
+  "term": "形骸化",
+  "definition": "手順が形式だけ残り、実質的に守られなくなる状態",
+  "note": "確認の手間の過大さが原因になる"
+ },
+ {
+  "id": "VAL-L09-T07",
+  "mode": "value",
+  "scopeId": "VAL-09",
+  "term": "成功条件",
+  "definition": "取り組みの成功を支えた要因や前提の集まり",
+  "note": "横展開前に分析する"
+ },
+ {
+  "id": "VAL-L09-T08",
+  "mode": "value",
+  "scopeId": "VAL-09",
+  "term": "業務手順",
+  "definition": "業務の進め方を定めた具体的な手順",
+  "note": "ガバナンス実装の落とし先"
+ },
+ {
+  "id": "VAL-L09-T09",
+  "mode": "value",
+  "scopeId": "VAL-09",
+  "term": "定期確認",
+  "definition": "運用の実態を周期的に確かめること",
+  "note": "実装の一部として行う"
+ },
+ {
+  "id": "VAL-L09-T10",
+  "mode": "value",
+  "scopeId": "VAL-09",
+  "term": "展開順序",
+  "definition": "横展開を進める領域の順番",
+  "note": "条件の近い領域から広げる"
+ },
+ {
+  "id": "VAL-L10-T01",
+  "mode": "value",
+  "scopeId": "VAL-10",
+  "term": "学習サイクル設計",
+  "definition": "測定、解釈、学びの抽出、次の行動の設計を循環させる仕組みの設計",
+  "note": "効果測定・改善の範囲"
+ },
+ {
+  "id": "VAL-L10-T02",
+  "mode": "value",
+  "scopeId": "VAL-10",
+  "term": "効果測定・改善",
+  "definition": "取り組みの結果を測り、改善につなげる一連の活動",
+  "note": "判定で終わらせない"
+ },
+ {
+  "id": "VAL-L10-T03",
+  "mode": "value",
+  "scopeId": "VAL-10",
+  "term": "学びの抽出",
+  "definition": "個別の結果を、他の場面でも使える形の知識に変換すること",
+  "note": "条件と理由まで言葉にする"
+ },
+ {
+  "id": "VAL-L10-T04",
+  "mode": "value",
+  "scopeId": "VAL-10",
+  "term": "改善点の特定",
+  "definition": "結果から、次に変えるべき箇所を見つけること",
+  "note": "公式模擬問題のスキル項目"
+ },
+ {
+  "id": "VAL-L10-T05",
+  "mode": "value",
+  "scopeId": "VAL-10",
+  "term": "次の行動の設計",
+  "definition": "学びに基づいて、続ける、変える、やめることを決めること",
+  "note": "サイクルの完結点"
+ },
+ {
+  "id": "VAL-L10-T06",
+  "mode": "value",
+  "scopeId": "VAL-10",
+  "term": "測定の設計",
+  "definition": "測る指標と観察項目を、実施前に定めること",
+  "note": "事後の指標選択を避ける"
+ },
+ {
+  "id": "VAL-L10-T07",
+  "mode": "value",
+  "scopeId": "VAL-10",
+  "term": "仮説との相違",
+  "definition": "結果が当初の想定と外れた部分",
+  "note": "学びが含まれやすい箇所"
+ },
+ {
+  "id": "VAL-L10-T08",
+  "mode": "value",
+  "scopeId": "VAL-10",
+  "term": "再現性（学び）",
+  "definition": "条件をそろえれば同じ学びが他の場面でも使える性質",
+  "note": "話題性より優先する"
+ },
+ {
+  "id": "VAL-L10-T09",
+  "mode": "value",
+  "scopeId": "VAL-10",
+  "term": "失敗の記録",
+  "definition": "結果が悪かった場合の経過と切り分けの記録",
+  "note": "同じ形式で残す"
+ },
+ {
+  "id": "VAL-L10-T10",
+  "mode": "value",
+  "scopeId": "VAL-10",
+  "term": "学習サイクル",
+  "definition": "測定から次の行動までを繰り返す循環の仕組み",
+  "note": "周期と担当を定める"
+ }
+]
