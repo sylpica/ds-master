@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS検定マスター</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--bg:#fff;--fg:#111827;--muted:#6b7280;--card:#f9fafb;--border:#e5e7eb;--accent:#0f766e}
+html[data-theme="dark"]{--bg:#111827;--fg:#f9fafb;--muted:#9ca3af;--card:#1f2937;--border:#374151;--accent:#2dd4bf}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--fg);font-size:16px;line-height:1.6}
+header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;margin:0}main{max-width:960px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--fg);border-radius:8px;padding:8px 12px}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.small{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--border);padding:6px;text-align:left;vertical-align:top}
+@media(max-width:480px){table,tr,td,th{display:block;width:100%}}
+footer{max-width:960px;margin:0 auto;padding:16px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<a href="#main">本文へスキップ</a>
+<header><h1>DS検定マスター</h1><span class="small">目標 95点以上（教育指標）</span></header>
+<main id="main">
+<nav aria-label="画面">
+<button data-view="home" class="primary">ホーム</button>
+<button data-view="scope">試験範囲</button>
+<button data-view="settings">設定</button>
+</nav>
+<section id="view-home">
+<div class="grid" id="modes"></div>
+<p class="small">模試は本番形式 100問・100分で実施します。合格基準は公式に非公開のため、合格確率や得点換算は表示しません。95%は学習上の到達基準です。</p>
+</section>
+<section id="view-scope" hidden>
+<h2>試験範囲</h2>
+<p class="small">出典：一般社団法人データサイエンティスト協会 公式ページ（確認日 2026-12-11）。スキルチェックリスト ver.6 の4カテゴリの見習いレベルと、数理・データサイエンス・AIモデルカリキュラム（リテラシーレベル）を総合した範囲です。</p>
+<div id="scope-list"></div>
+</section>
+<section id="view-settings" hidden>
+<h2>設定</h2>
+<label>テーマ
+<select id="theme"><option value="system">端末に合わせる</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
+<label>起動時のモード
+<select id="startMode"><option value="last">前回</option><option value="all">全部統合</option><option value="foundation">基盤</option><option value="datascience">データサイエンス</option><option value="engineering">データエンジニアリング</option><option value="value">価値創造</option><option value="curriculum">モデルカリキュラム</option></select></label>
+</section>
+</main>
+<footer>本アプリはデータサイエンティスト協会の公式教材ではありません。教材・問題は公式の試験範囲に基づくオリジナルです。</footer>
+<script src="data.js"></script>
+<script>
+const KEY="ds-master:state:v1", BACKUP="ds-master:state:backup:v1";
+let state={schemaVersion:1,settings:{theme:"system",startMode:"last"},lastMode:"all"};
+try{const raw=localStorage.getItem(KEY); if(raw){const p=JSON.parse(raw); if(p&&p.schemaVersion===1) state=p; else localStorage.setItem(BACKUP,raw);}}catch(e){try{const raw=localStorage.getItem(KEY); if(raw) localStorage.setItem(BACKUP,raw);}catch(_){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){alert("保存できませんでした。容量不足の可能性があります。");}}
+function applyTheme(){const t=state.settings.theme; const dark=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches); document.documentElement.dataset.theme=dark?"dark":"light";}
+const modesEl=document.getElementById("modes");
+const all=[...window.DS_SCOPE.modes,{id:"all",name:"全部統合",kind:"all",subcategories:[]}];
+for(const m of all){const d=document.createElement("div");d.className="card";const n=m.id==="all"?window.DS_SCOPE.modes.reduce((a,x)=>a+x.subcategories.length,0):m.subcategories.length;d.innerHTML=`<h3>${m.name}</h3><p class="small">範囲項目 ${n}</p>`;modesEl.appendChild(d);}
+const scopeEl=document.getElementById("scope-list");
+for(const m of window.DS_SCOPE.modes){const h=document.createElement("h3");h.textContent=m.name;scopeEl.appendChild(h);const t=document.createElement("table");for(const [sub,items] of m.subcategories){const tr=document.createElement("tr");tr.innerHTML=`<th>${sub}</th><td>${items.join("／")}</td>`;t.appendChild(tr);}scopeEl.appendChild(t);}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("main section").forEach(s=>s.hidden=true);document.getElementById("view-"+b.dataset.view).hidden=false;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("primary",x===b));}));
+const themeSel=document.getElementById("theme"); themeSel.value=state.settings.theme; themeSel.addEventListener("change",()=>{state.settings.theme=themeSel.value;applyTheme();save();});
+const startSel=document.getElementById("startMode"); startSel.value=state.settings.startMode; startSel.addEventListener("change",()=>{state.settings.startMode=startSel.value;save();});
+applyTheme();
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
